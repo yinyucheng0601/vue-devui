@@ -1,0 +1,11 @@
+?? .learnings/ERRORS.md
+?? .learnings/FEATURE_REQUESTS.md
+?? examples/
+?? patterns/model-architecture-training-sidecar/layer-expansion-wireframes.html
+?? patterns/model-graphviz/assets/openpangu_2_0_flash_model_architecture_skill_graph.json
+?? patterns/model-graphviz/assets/openpangu_2_0_flash_tensor_graph_architecture.json
+?? patterns/model-graphviz/assets/openpangu_2_0_flash_tensor_graph_modelviz.html
+?? patterns/model-graphviz/assets/openpangu_flash_attention_model_architecture_skill.json
+?? patterns/model-graphviz/assets/openpangu_flash_attention_model_architecture_skill_graph.json
+?? patterns/model-graphviz/assets/openpangu_flash_attention_skill_modelviz.html
+?? preview/
