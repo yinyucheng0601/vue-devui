@@ -21,7 +21,7 @@ Allowed visual-source labels are `PTO_SPEC`, `PTO_PATTERN`, `SHADCN_REFERENCE`, 
 | Button | `PTO_SPEC` | Done | APPROVED | mapped theme + scoped override | PTO contrast solid action intentionally differs from DevUI brand-primary fill. |
 | Input | `PTO_SPEC` | Done | APPROVED | mapped theme + scoped override | Error should be driven by FormItem validation in product use. |
 | Checkbox | `PTO_SPEC + SHADCN_REFERENCE` | Done | APPROVED | mapped theme + scoped internal selectors | Existing DOM is sufficient for checked and indeterminate shapes. |
-| Tabs | `PTO_PATTERN + SHADCN_REFERENCE` | Done | APPROVED | mapped theme + scoped override | `options` is the PTO identity specimen; normal tabs remain palette-compatible. |
+| Tabs | `PTO_PATTERN + SHADCN_REFERENCE` | Done | APPROVED | mapped theme + scoped override | All five DevUI types (`tabs`/`pills`/`options`/`wrapped`/`slider`) unified to the segmented identity; default `tabs` type no longer falls back to the legacy underline style. |
 | Select | `PTO_PATTERN + SHADCN_REFERENCE` | Done | APPROVED | mapped theme + scoped trigger/portal override | No standalone public error prop; Gallery wrapper is visual-only. |
 | Modal | `GRAMMAR_DERIVED + SHADCN_REFERENCE` | Done | APPROVED | mapped theme + scoped modal/backdrop override | Backdrop opacity and surface hierarchy were accepted in Gallery review. |
 | Table | `PTO_SPEC + PTO_PATTERN` | Done | APPROVED | mapped theme + scoped dense-table override | Selected row currently relies on active checkbox + `:has()`. |

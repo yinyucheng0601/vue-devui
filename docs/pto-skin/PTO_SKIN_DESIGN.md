@@ -183,7 +183,7 @@ semantics remain intact.
 | Button | PTO_SPEC | Palette, type, radius, motion | 30/36/42 heights; solid/secondary/ghost role form; focus and loading geometry |
 | Input | PTO_SPEC | Text, surface, border, disabled/error palette | 34px height, padding, 8px radius, exact 3px focus ring, autofill residue |
 | Checkbox | PTO_SPEC + SHADCN_REFERENCE | Brand, text, disabled palette | 16px affordance geometry, check/indeterminate form, hover/focus surface |
-| Tabs | PTO_PATTERN + SHADCN_REFERENCE | Text and surface palette | 36px segmented list, 30px item, neutral selected fill, focus and disabled states |
+| Tabs | PTO_PATTERN + SHADCN_REFERENCE | Text and surface palette | 36px segmented list, 30px item, neutral selected fill, focus and disabled states. All five DevUI types (`tabs`/`pills`/`options`/`wrapped`/`slider`) map to this identity. |
 | Select | PTO_PATTERN + SHADCN_REFERENCE | Trigger/list palette and overlay variables | 34px trigger, teleported dropdown scope, option spacing, selected/long-text states |
 | Modal | GRAMMAR_DERIVED + SHADCN_REFERENCE | Surface, text, radius and shadow inputs | Backdrop, 16px surface radius, header/body/footer rhythm, close control |
 | Table | PTO_SPEC + PTO_PATTERN | Text, separators, hover/selection palette | 36px header/rows, 12px dense type, sticky-cell surface, empty/long-text states |
@@ -194,7 +194,10 @@ button fill. DevUI's public variants stay unchanged; the PTO scoped layer maps
 their appearance to the closest PTO roles.
 
 Tabs are the identity checkpoint: a `surface-2` list contains a raised
-`surface-1` active segment, not merely blue text or an underline. Table is the
+`surface-1` active segment, not merely blue text or an underline. All five
+DevUI tab types (`tabs`/`pills`/`options`/`wrapped`/`slider`) are unified to
+this segmented identity, so a default `<d-tabs>` (type `tabs`) renders the
+same PTO shape instead of the legacy underline. Table is the
 density checkpoint: flat rows, quiet separators and 36px rhythm must remain
 readable in both themes.
 

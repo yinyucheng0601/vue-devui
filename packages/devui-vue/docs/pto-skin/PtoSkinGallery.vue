@@ -25,6 +25,7 @@ const inputReadonly = ref('run-2026-08-17-001');
 const checkboxDefault = ref(false);
 const checkboxChecked = ref(true);
 const tabValue = ref('overview');
+const defaultTabValue = ref('d-overview');
 const dataTabValue = ref('kernels');
 
 const selectValue = ref('npu-0');
@@ -459,6 +460,26 @@ onBeforeUnmount(() => {
               >
                 <p>Disabled content.</p>
               </d-tab>
+            </d-tabs>
+          </article>
+          <article class="pto-gallery__specimen">
+            <p class="pto-gallery__tab-copy">
+              Default type (tabs) — unified to the same segmented identity.
+            </p>
+            <d-tabs v-model="defaultTabValue">
+              <d-tab
+                id="d-overview"
+                title="Overview"
+              />
+              <d-tab
+                id="d-timeline"
+                title="Timeline"
+              />
+              <d-tab
+                id="d-disabled"
+                title="Disabled"
+                disabled
+              />
             </d-tabs>
           </article>
         </section>

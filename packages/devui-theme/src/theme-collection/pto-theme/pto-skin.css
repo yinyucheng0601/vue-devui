@@ -269,9 +269,14 @@
   opacity: var(--pto-button-disabled-opacity);
 }
 
-/* Tabs */
+/* Tabs — all five DevUI tab types unify to the PTO segmented identity.
+   NOTE: tabPosition right/left keep their base indicator geometry (rarely used);
+   top/bottom positions are fully unified below. */
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped {
   min-height: var(--pto-tab-list-height);
   gap: 2px;
   padding: 3px;
@@ -279,12 +284,17 @@
   border-radius: var(--pto-tab-list-radius);
   background: var(--pto-tab-list-bg);
   box-shadow: none;
+  width: fit-content;
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li {
   min-height: var(--pto-tab-height);
   margin: 0;
+  padding: 0;
   border: 0;
   border-radius: var(--pto-tab-radius);
   background: transparent;
@@ -292,7 +302,10 @@
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li span > a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li a {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li span > a {
   display: inline-flex;
   align-items: center;
   min-height: var(--pto-tab-height);
@@ -305,20 +318,35 @@
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li:hover:not(.disabled),
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li:hover:not(.disabled) {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li:hover:not(.disabled),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li:hover:not(.disabled),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li:hover:not(.disabled),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li:hover:not(.disabled) {
   background: var(--pto-state-hover);
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li.active,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li.active,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li.active,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li.active {
   background: var(--pto-tab-active-bg);
   box-shadow: var(--pto-tab-active-shadow);
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li.active span > a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active a {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li.active span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li.active span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li.active span > a {
   color: var(--pto-foreground);
   text-shadow: none;
+}
+
+/* Kill the legacy underline indicator on tabs/pills now that every type is a segmented list */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li::after,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li::after {
+  display: none;
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav-slider-animation {
@@ -332,22 +360,6 @@
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav a:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--pto-focus-ring);
-}
-
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills {
-  border-color: var(--pto-border-subtle);
-  font-size: var(--pto-font-size-label);
-}
-
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs li,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills li {
-  margin-left: var(--pto-space-4);
-}
-
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs li:first-child,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills li:first-child {
-  margin-left: 0;
 }
 
 /* Select and connected overlays */
