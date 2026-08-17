@@ -66,18 +66,37 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--pto-border-subtle);
-  border-radius: var(--pto-radius-lg);
-  background: var(--pto-surface-1);
+  border-radius: var(--pto-tab-list-radius);
+  background: var(--pto-tab-list-bg);
+  box-shadow: none;
 }
 
-.pto-gallery__switch .devui-button {
+.pto-gallery .pto-gallery__switch .devui-button {
   min-width: 72px;
-  height: 30px;
+  height: var(--pto-tab-height);
+  padding: 0 var(--pto-space-3);
+  border-radius: var(--pto-tab-radius);
+  background: transparent;
+  color: var(--pto-foreground-secondary);
+  font-size: var(--pto-font-size-label);
+  font-weight: var(--pto-font-weight-medium);
+  line-height: 1;
 }
 
-.pto-gallery__switch .devui-button.is-current {
-  color: var(--pto-background);
-  background: var(--pto-foreground);
+.pto-gallery .pto-gallery__switch .devui-button:hover:not(.is-current) {
+  color: var(--pto-foreground);
+  background: var(--pto-state-hover);
+}
+
+.pto-gallery .pto-gallery__switch .devui-button.is-current {
+  color: var(--pto-foreground);
+  background: var(--pto-tab-active-bg);
+  box-shadow: var(--pto-tab-active-shadow);
+}
+
+.pto-gallery .pto-gallery__switch .devui-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
 }
 
 .pto-gallery__status {
