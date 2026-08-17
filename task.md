@@ -898,9 +898,9 @@ MVP: 7 components validated
 Production coverage: TBD after component inventory
 ```
 
-不要在 MVP 阶段使用「7 / 55」或「7 / 94」这类分母表述：
-README 官方口径（55）与源码目录数（94）都不是干净的 coverage denominator，
-正式数字由 Phase 0 的 Public / Product-relevant Component Inventory 决定。
+README 使用 Vue DevUI 官方公开的 55 个组件作为迁移进度分母；分子只统计设计师明确标记为
+`APPROVED` 的组件，不统计 Theme、Gallery、Foundation 或组合场景。若后续 Public / Product-relevant
+Component Inventory 调整了正式范围，再同步校准分母和历史进度。
 
 下面：
 
@@ -1700,6 +1700,8 @@ Designer Approval
 ## 33.2 首批组件验收结论
 
 状态：**DESIGN APPROVED**
+
+组件迁移进度：**7 / 55（12.7%）**
 
 设计师已完成首批组件人工验收，并确认实现质量达到预期：
 

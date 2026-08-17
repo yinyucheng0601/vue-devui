@@ -1,229 +1,148 @@
 <p align="center">
-  <strong>🎨 <a href="https://yinyucheng0601.github.io/vue-devui/pto-skin/">Open the PTO Skin Live Gallery</a></strong>
+  <strong><a href="https://yinyucheng0601.github.io/vue-devui/pto-skin/">在线查看 PTO Skin Gallery</a></strong>
 </p>
 
-<p align="center">
-  <a href="https://devui.design/" target="_blank" rel="noopener noreferrer">
-    <img alt="DevUI Logo" src="https://vue-devui.github.io/assets/logo.svg" width="180" style="max-width:100%;">
-  </a>
-</p>
+# PTO Skin for Vue DevUI
 
-<h1 align="center">Vue DevUI</h1>
+PTO Skin 是 Vue DevUI 的正式产品视觉皮肤：保留 Vue DevUI 已有的 Public API、交互、键盘行为和无障碍能力，通过 Theme Token 与作用域样式，将 [PTO Design System](https://github.com/yinyucheng0601/pto-design-system) 的视觉语言逐步迁移到 55 个 Vue DevUI 组件。
 
-<p align="center">Vue3 component library based on <a href="https://devui.design/" target="_blank" rel="noopener noreferrer">DevUI Design</a></p>
+这不是一套新的组件库，也不会用 shadcn-vue 替换 Vue DevUI。PTO Design System 是设计规范源，Vue DevUI 仍是组件行为与工程实现的唯一载体。
 
-English | [简体中文](README.zh-CN.md)
+## 当前进展
 
+**7 / 55 个组件已完成设计验收（12.7%）**
 
-## 🎨 PTO Skin
+| 状态 | 组件 |
+| --- | --- |
+| `APPROVED` | Button、Input、Checkbox、Tabs、Select、Modal、Table |
+| 待迁移 | 其余 48 个 Vue DevUI 组件 |
 
-[PTO Skin Library](https://yinyucheng0601.github.io/vue-devui/pto-skin/) is a production-oriented visual skin for Vue DevUI. It keeps Vue DevUI's public API, component behavior, keyboard interaction, and accessibility model intact while mapping the PTO Design System onto the existing component library through theme tokens and scoped style overrides.
+PTO Light、PTO Dark、Token Mapping、作用域 Override 基础设施、Gallery，以及 Form / Data Tool 组合场景均已完成。本页的进度分子只统计设计师明确标记为 `APPROVED` 的组件，不把主题、基础设施或组合场景计入组件数量。
 
-Design principles:
+- [在线 Gallery](https://yinyucheng0601.github.io/vue-devui/pto-skin/)
+- [完整迁移任务与 Phase 定义](task.md)
+- [视觉规范](docs/pto-skin/PTO_SKIN_DESIGN.md)
+- [仓库与 Token Mapping 审计](docs/pto-skin/PTO_SKIN_AUDIT.md)
+- [组件状态与验收矩阵](docs/pto-skin/PTO_SKIN_COMPONENTS.md)
 
-- **DevUI behavior first:** reuse the original Vue DevUI components instead of replacing or forking their logic.
-- **Token-driven and theme-aware:** express color, type, spacing, radius, density, surfaces, shadows, and interaction states through shared light/dark tokens.
-- **Scoped and maintainable:** keep PTO overrides under the PTO theme scope so the default DevUI themes remain unchanged.
-- **Evidence-based visual mapping:** follow established PTO specifications and patterns first, use shadcn as a visual fallback, and derive the remaining decisions from the PTO visual grammar.
-- **Gallery-led design QA:** validate every component's variants, states, combinations, and light/dark appearance in a dedicated review surface before expanding the skin.
+## 设计原则
 
-PTO Skin is intended for dense engineering and data products—profiling tools, IDE-style workspaces, model or system inspectors, operational consoles, forms, and data tables—that need PTO's restrained surface hierarchy without giving up Vue DevUI's mature component behavior. The current approved MVP covers Button, Input, Checkbox, Tabs, Select, Modal, and Table, plus form and data-tool scenes.
+- **DevUI 行为优先：**复用原组件，不改变 Props、Events、Slots、键盘交互、焦点行为、无障碍语义和业务逻辑。
+- **Token 驱动：**颜色、字体、间距、圆角、密度、表面、阴影和状态优先通过 Light / Dark Theme Token 表达。
+- **作用域隔离：**组件级补充样式只能位于 `pto-light-theme` / `pto-dark-theme` scope 内，不能影响 DevUI 默认主题。
+- **视觉决策可追溯：**每个组件都必须标明来自 PTO 规范、PTO Pattern、shadcn 参考或 Visual Grammar 推导。
+- **先验收再扩展：**组件必须在 Gallery 中覆盖 variants、states、组合场景与明暗主题，再进入设计验收。
+- **系统先行：**如果发现 PTO Design System 缺少可复用规则，先走 preview 与设计确认，再回填共享 token / pattern；不在业务组件里长期堆积私有视觉规则。
 
-## 🔧 Usage
+## 视觉来源优先级
 
-First install vue-devui with npm, yarn or pnpm.
+迁移时按以下顺序寻找依据，前一层已有答案时不重新设计：
 
-Install with npm
+1. `PTO_SPEC`：`pto-design-system/SKILL.md`、`references/DESIGN.md`、`tokens/` 与 `css/style.css`。
+2. `PTO_PATTERN`：`patterns/patterns.json` 及匹配的 `patterns/<pattern-id>/pattern.json`、预览和实现。
+3. `SHADCN_REFERENCE`：仅作为缺失基础组件规范时的视觉参考，不替换 Vue DevUI 组件。
+4. `GRAMMAR_DERIVED`：前三层没有完整答案时，根据已确认的 PTO Visual Grammar 推导，并等待设计验收。
+
+PTO 源仓库的 CSS 不会整包导入本项目。迁移只提取当前组件需要的视觉语义并映射到 DevUI Theme，从而避免 Pattern、Demo 或页面级 selector 泄漏，也避免形成运行时仓库依赖。
+
+## 迁移架构
+
+```text
+pto-design-system
+  SKILL / DESIGN / tokens / components / patterns
+                    │ 视觉取证
+                    ▼
+          PTO Visual Grammar
+                    │
+                    ▼
+         PTO → DevUI Token Mapping
+                    │
+          ┌─────────┴─────────┐
+          ▼                   ▼
+     PTO Light Theme     PTO Dark Theme
+          └─────────┬─────────┘
+                    ▼
+         Scoped Component Overrides
+                    ▼
+         原生 Vue DevUI Components
+                    ▼
+         Gallery → Designer QA
+```
+
+Theme 与组件 Override 保持解耦。实现顺序固定为：已有 DevUI 变量 → 共享 `--pto-*` 语义变量 → PTO Theme scope 内的组件 selector → 确有 DOM 限制时才调整组件结构。
+
+## 按 `task.md` 逐步迁移
+
+### 1. 同步并审计两个仓库
+
+将两个仓库放在相邻目录，并在每批迁移开始前记录各自基线：
+
+```text
+workspace/
+├── pto-design-system/  # 视觉规范源
+└── vue-devui/          # Skin 实现仓库
+```
+
+先阅读 PTO Design System 的 `SKILL.md`、`references/DESIGN.md`、`references/quick-reference.md`、`tokens/`、`css/style.css` 和 `patterns/patterns.json`；再审计目标 DevUI 组件的 API、DOM、Theme Variables、Portal 行为和硬编码尺寸。审计结论记录到 `PTO_SKIN_AUDIT.md`，不要直接复制某个 Demo 的偶然样式。
+
+### 2. 建立 Visual Grammar 与 Token Mapping
+
+按照 `task.md` Phase 1–2，将 PTO 的 Foundation / Semantic / Component 语义整理进 `PTO_SKIN_DESIGN.md`，再映射到 DevUI Theme。先复用 DevUI 已有变量；无法表达的稳定语义才新增 namespaced `--pto-*` 变量；未进入本批组件范围的变量保留继承或标记为待映射。
+
+### 3. Theme First
+
+按照 Phase 3，先维护 PTO Light / Dark Theme，再写组件 override。核心实现位于：
+
+```text
+packages/devui-theme/src/theme-collection/pto-theme/
+├── pto-theme-map.ts
+├── pto-light-theme.ts
+├── pto-dark-theme.ts
+└── pto-skin.css
+```
+
+默认 DevUI Theme 必须保持不变；Teleport 到 `body` 的 Select、Modal 等浮层也必须正确继承当前 PTO Theme scope。
+
+### 4. 按组件批次迁移
+
+按照 Phase 5–7 以及 `task.md` 后续组件分组，每个组件都执行同一闭环：
+
+1. 从 PTO Spec / Pattern 中取证并标记 Visual Source。
+2. 检查 DevUI API、DOM 与现有 Theme Variables，列出完整 State Matrix。
+3. 优先完成 Token Mapping，再增加最小范围的 scoped override。
+4. 在 Gallery 中展示 variants、sizes、default、hover、pressed、focus、disabled、error、loading、empty、long text 等适用状态。
+5. 同时验证 PTO Light / Dark，以及与其他组件组成的真实工作台场景。
+6. 运行定向 lint、typecheck、build 和浏览器 smoke test。
+7. 工程完成后标记 `READY FOR DESIGN QA`；只有设计师验收后才能改为 `APPROVED` 并计入进度。
+
+### 5. 统一验收并回写状态
+
+Gallery 是设计 QA 工具，不是营销页面。新增组件时同步更新：
+
+- `packages/devui-vue/docs/pto-skin/PtoSkinGallery.vue`：可交互 specimen 与状态矩阵。
+- `docs/pto-skin/PTO_SKIN_COMPONENTS.md`：工程状态、视觉来源、限制和 QA 结果。
+- `task.md`：对应 Phase / 批次完成情况。
+- 本 README：仅在设计师批准后更新 `x / 55`。
+
+## 下一阶段
+
+首批 7 个代表性组件已经跑通完整闭环。后续 48 个组件按 `task.md` 中的 Form Controls、Navigation / Actions、Overlay / Feedback、Data Display、Complex Data、Date / Time、Advanced / Domain 分组推进。共享 Theme Map、`pto-skin.css` 和 Gallery 骨架由单一维护者协调，组件实现可以按组并行，避免多人同时改动共享文件。
+
+## 本地开发
 
 ```sh
-npm install vue-devui --save
-```
-
-Install with yarn
-
-```sh
-yarn add vue-devui
-```
-
-Install with pnpm
-
-```sh
-pnpm add vue-devui
-```
-
-Then import `DevUI` in the `main.ts` file:
-
-```ts
-import { createApp } from 'vue';
-import App from './App.vue';
-
-// Import Vue DevUI component and style
-import DevUI from 'vue-devui';
-import 'vue-devui/style.css';
-
-createApp(App).use(DevUI).mount('#app');
-```
-
-Then you can use the vue devui component(such as `<d-button>`) in the `App.vue` file:
-
-```vue
-<template>
-  <d-button>Button</d-button>
-</template>
-```
-
-## 🖥️ Development
-
-```sh
-git clone git@github.com:DevCloudFE/vue-devui.git
-cd vue-devui
 pnpm install
-pnpm dev
+pnpm --filter vue-devui dev
 ```
 
-Open your browser and visit: [http://localhost:3000/](http://localhost:3000/).
+本地 Gallery：`http://127.0.0.1:4179/pto-skin/`
 
-Or you can run other command
+构建 GitHub Pages 版本：
 
 ```sh
-pnpm scripts
+PTO_PAGES_BASE=/vue-devui/pto-skin/ pnpm --filter vue-devui run build:pto-pages
 ```
-
-## 🤝 Contributing
-
-Welcome to join our Vue DevUI open source project!🎉
-
-By participating in the Vue DevUI project, we can together:
-
-- 🔥 Learn the latest cool `Vite` + `Vue3` + `TypeScript` + `JSX` technology.
-- 🎁 Learn how to design and develop UI components.
-- ⭐ Hone programming skills and learn excellent programming practice.
-- 🎊 Meet a group of friends who love learning and open source.
-
-If you don't know how to start, please read our [contributing guide](https://vue-devui.github.io/contributing/)
-
-
-## ✨ Contributors
-
-Contributors are community members who have 1 or more PR merged in DevUI.
-
-Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://juejin.cn/user/712139267650141"><img src="https://avatars.githubusercontent.com/u/9566362?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Kagol</b></sub></a><br /><a href="#maintenance-kagol" title="Maintenance">🚧</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=kagol" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=kagol" title="Documentation">📖</a></td>
-      <td align="center"><a href="https://github.com/TinsFox"><img src="https://avatars.githubusercontent.com/u/33956589?v=4?s=100" width="100px;" alt=""/><br /><sub><b>TinsFox</b></sub></a><br /><a href="#maintenance-TinsFox" title="Maintenance">🚧</a> <a href="#infra-TinsFox" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
-      <td align="center"><a href="https://github.com/lnzhangsong"><img src="https://avatars.githubusercontent.com/u/15092594?v=4?s=100" width="100px;" alt=""/><br /><sub><b>nif</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=lnzhangsong" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Zcating"><img src="https://avatars.githubusercontent.com/u/13329558?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Zcating</b></sub></a><br /><a href="#maintenance-Zcating" title="Maintenance">🚧</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=Zcating" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/sufuwang"><img src="https://avatars.githubusercontent.com/u/46395105?v=4?s=100" width="100px;" alt=""/><br /><sub><b>王凯</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=sufuwang" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/iel-h"><img src="https://avatars.githubusercontent.com/u/53589602?v=4?s=100" width="100px;" alt=""/><br /><sub><b>iel</b></sub></a><br /><a href="#maintenance-iel-h" title="Maintenance">🚧</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=iel-h" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/chenxi24"><img src="https://avatars.githubusercontent.com/u/40349890?v=4?s=100" width="100px;" alt=""/><br /><sub><b>chenxi24</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=chenxi24" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/asdlml6"><img src="https://avatars.githubusercontent.com/u/61737780?v=4?s=100" width="100px;" alt=""/><br /><sub><b>小九九</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=asdlml6" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="http://blog.alanlee.top"><img src="https://avatars.githubusercontent.com/u/42601044?v=4?s=100" width="100px;" alt=""/><br /><sub><b>AlanLee</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=AlanLee97" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/ForeseeBear"><img src="https://avatars.githubusercontent.com/u/15258339?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Echo</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=ForeseeBear" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/GaoNeng-wWw"><img src="https://avatars.githubusercontent.com/u/31283122?v=4?s=100" width="100px;" alt=""/><br /><sub><b>GaoNeng</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=GaoNeng-wWw" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/xingyan95"><img src="https://avatars.githubusercontent.com/u/11143986?v=4?s=100" width="100px;" alt=""/><br /><sub><b>行言</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=xingyan95" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3Axingyan95" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://devin974.github.io/"><img src="https://avatars.githubusercontent.com/u/67035714?v=4?s=100" width="100px;" alt=""/><br /><sub><b>devin</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=devin974" title="Code">💻</a></td>
-      <td align="center"><a href="https://juejin.cn/user/1618116899507735/posts"><img src="https://avatars.githubusercontent.com/u/70649502?v=4?s=100" width="100px;" alt=""/><br /><sub><b>无声</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=ivestszheng" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/zxlfly"><img src="https://avatars.githubusercontent.com/u/26324442?v=4?s=100" width="100px;" alt=""/><br /><sub><b>sleep_fish</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=zxlfly" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/whylost"><img src="https://avatars.githubusercontent.com/u/62528887?v=4?s=100" width="100px;" alt=""/><br /><sub><b>迷心whylost</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=whylost" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://juejin.im/user/5c15d35fe51d4545ae495e43"><img src="https://avatars.githubusercontent.com/u/31237954?v=4?s=100" width="100px;" alt=""/><br /><sub><b>X.Q. Chen</b></sub></a><br /><a href="#infra-brenner8023" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=brenner8023" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/git-Where"><img src="https://avatars.githubusercontent.com/u/16344566?v=4?s=100" width="100px;" alt=""/><br /><sub><b>葉家男孩</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=git-Where" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/CatsAndMice"><img src="https://avatars.githubusercontent.com/u/58327088?v=4?s=100" width="100px;" alt=""/><br /><sub><b>lihai</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=CatsAndMice" title="Code">💻</a></td>
-      <td align="center"><a href="http://www.naluduo.vip"><img src="https://avatars.githubusercontent.com/u/28448589?v=4?s=100" width="100px;" alt=""/><br /><sub><b>纳撸多</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=naluduo233" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/ElsaOOo"><img src="https://avatars.githubusercontent.com/u/48074435?v=4?s=100" width="100px;" alt=""/><br /><sub><b>ElsaOOo</b></sub></a><br /><a href="#maintenance-ElsaOOo" title="Maintenance">🚧</a> <a href="#infra-ElsaOOo" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=ElsaOOo" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/liuxdi"><img src="https://avatars.githubusercontent.com/u/10958003?v=4?s=100" width="100px;" alt=""/><br /><sub><b>刘小迪</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=liuxdi" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/unfound"><img src="https://avatars.githubusercontent.com/u/32935349?v=4?s=100" width="100px;" alt=""/><br /><sub><b>unfound</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=unfound" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Roading"><img src="https://avatars.githubusercontent.com/u/7751774?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Roading</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Roading" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="http://inreasons.cn"><img src="https://avatars.githubusercontent.com/u/47918504?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Chestnut</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=banlify" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/c0dedance"><img src="https://avatars.githubusercontent.com/u/38075730?v=4?s=100" width="100px;" alt=""/><br /><sub><b>c0dedance</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=c0dedance" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/duqingyu"><img src="https://avatars.githubusercontent.com/u/30541930?v=4?s=100" width="100px;" alt=""/><br /><sub><b>杜庆愉</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=duqingyu" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/linxiang07"><img src="https://avatars.githubusercontent.com/u/40119767?v=4?s=100" width="100px;" alt=""/><br /><sub><b>linxiang</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=linxiang07" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/nextniko"><img src="https://avatars.githubusercontent.com/u/40553790?v=4?s=100" width="100px;" alt=""/><br /><sub><b>掘墓忍者</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=nextniko" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/zcj996"><img src="https://avatars.githubusercontent.com/u/52314078?v=4?s=100" width="100px;" alt=""/><br /><sub><b>一个大胖子</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=zcj996" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=zcj996" title="Documentation">📖</a></td>
-      <td align="center"><a href="https://bandism.net/"><img src="https://avatars.githubusercontent.com/u/22633385?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Ikko Ashimine</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=eltociear" title="Documentation">📖</a></td>
-      <td align="center"><a href="https://xiaoborao.github.io/"><img src="https://avatars.githubusercontent.com/u/27467603?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Bob</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=xiaoboRao" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/NidusP"><img src="https://avatars.githubusercontent.com/u/30283065?v=4?s=100" width="100px;" alt=""/><br /><sub><b>populus</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=NidusP" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/554246839"><img src="https://avatars.githubusercontent.com/u/24663941?v=4?s=100" width="100px;" alt=""/><br /><sub><b>tohalf</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=554246839" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Lonely-shang"><img src="https://avatars.githubusercontent.com/u/34124930?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Miliky</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Lonely-shang" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/commits?author=Lonely-shang" title="Tests">⚠️</a></td>
-      <td align="center"><a href="https://github.com/MICD0704"><img src="https://avatars.githubusercontent.com/u/20532893?v=4?s=100" width="100px;" alt=""/><br /><sub><b>MICD</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=MICD0704" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3AMICD0704" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/ming-bin"><img src="https://avatars.githubusercontent.com/u/54826175?v=4?s=100" width="100px;" alt=""/><br /><sub><b>mingBin</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=ming-bin" title="Code">💻</a> <a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3Aming-bin" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/icjs-cc"><img src="https://avatars.githubusercontent.com/u/27618209?v=4?s=100" width="100px;" alt=""/><br /><sub><b>陈剑术</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=icjs-cc" title="Code">💻</a></td>
-      <td align="center"><a href="https://www.merlin218.top/"><img src="https://avatars.githubusercontent.com/u/61051874?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Merlin218</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3AMerlin218" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/jingyiliu"><img src="https://avatars.githubusercontent.com/u/6957175?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Johnny.Liu</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3Ajingyiliu" title="Bug reports">🐛</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/Yangxfeng"><img src="https://avatars.githubusercontent.com/u/35209766?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Yangxfeng</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3AYangxfeng" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/jCodeLife"><img src="https://avatars.githubusercontent.com/u/50767049?v=4?s=100" width="100px;" alt=""/><br /><sub><b>jCodeLife</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3AjCodeLife" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/XiaoRIGE"><img src="https://avatars.githubusercontent.com/u/33147011?v=4?s=100" width="100px;" alt=""/><br /><sub><b>宋小日</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/issues?q=author%3AXiaoRIGE" title="Bug reports">🐛</a></td>
-      <td align="center"><a href="https://github.com/daviForevel"><img src="https://avatars.githubusercontent.com/u/39021499?v=4?s=100" width="100px;" alt=""/><br /><sub><b>daviForevel</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=daviForevel" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/lj1990111"><img src="https://avatars.githubusercontent.com/u/8649913?v=4?s=100" width="100px;" alt=""/><br /><sub><b>lj1990111</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=lj1990111" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/newer2333"><img src="https://avatars.githubusercontent.com/u/32949033?v=4?s=100" width="100px;" alt=""/><br /><sub><b>newer2333</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=newer2333" title="Code">💻</a></td>
-      <td align="center"><a href="https://husky-bear.gitee.io/blob/"><img src="https://avatars.githubusercontent.com/u/50540342?v=4?s=100" width="100px;" alt=""/><br /><sub><b>哈士奇-黄</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Husky-Yellow" title="Code">💻</a></td>
-      <td align="center"><a href="http://innei.ren"><img src="https://avatars.githubusercontent.com/u/41265413?v=4?s=100" width="100px;" alt=""/><br /><sub><b>寻</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Innei" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/aolyang"><img src="https://avatars.githubusercontent.com/u/72056179?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Anthonio OuYang</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=aolyang" title="Code">💻</a></td>
-      <td align="center"><a href="https://yyblog.top"><img src="https://avatars.githubusercontent.com/u/57666140?v=4?s=100" width="100px;" alt=""/><br /><sub><b>FlingYP</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=flingyp" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/xzxldl55"><img src="https://avatars.githubusercontent.com/u/22699218?v=4?s=100" width="100px;" alt=""/><br /><sub><b>xzxldl55</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=xzxldl55" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/79E"><img src="https://avatars.githubusercontent.com/u/71202421?v=4?s=100" width="100px;" alt=""/><br /><sub><b>79</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=79E" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/SituC"><img src="https://avatars.githubusercontent.com/u/29355875?v=4?s=100" width="100px;" alt=""/><br /><sub><b>wailen</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=SituC" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/JensonMiao"><img src="https://avatars.githubusercontent.com/u/46488783?v=4?s=100" width="100px;" alt=""/><br /><sub><b>jenson</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=JensonMiao" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/dbsdaicheng"><img src="https://avatars.githubusercontent.com/u/62135142?v=4?s=100" width="100px;" alt=""/><br /><sub><b>dbsdaicheng</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=dbsdaicheng" title="Tests">⚠️</a></td>
-      <td align="center"><a href="https://github.com/qinwencheng"><img src="https://avatars.githubusercontent.com/u/24841685?v=4?s=100" width="100px;" alt=""/><br /><sub><b>qinwencheng</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=qinwencheng" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/angelanana"><img src="https://avatars.githubusercontent.com/u/63281354?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Angelanana</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=angelanana" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/joo1es"><img src="https://avatars.githubusercontent.com/u/76929557?v=4?s=100" width="100px;" alt=""/><br /><sub><b>joo1es</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=joo1es" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/handsomezyw"><img src="https://avatars.githubusercontent.com/u/34366225?v=4?s=100" width="100px;" alt=""/><br /><sub><b>handsomezyw</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=handsomezyw" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/iamyoki"><img src="https://avatars.githubusercontent.com/u/74389358?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Yoki</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=iamyoki" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/LadyChatterleyLover"><img src="https://avatars.githubusercontent.com/u/35223515?v=4?s=100" width="100px;" alt=""/><br /><sub><b>luopei</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=LadyChatterleyLover" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/wowCheng"><img src="https://avatars.githubusercontent.com/u/69743874?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Mr.Cheng</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=wowCheng" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Bbbtt04"><img src="https://avatars.githubusercontent.com/u/89759610?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Bbbtt04</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Bbbtt04" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Zz-ZzzZ"><img src="https://avatars.githubusercontent.com/u/48228016?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Zz-ZzzZ</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Zz-ZzzZ" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/buaalkn"><img src="https://avatars.githubusercontent.com/u/89232641?v=4?s=100" width="100px;" alt=""/><br /><sub><b>buaalkn</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=buaalkn" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/hxj9102"><img src="https://avatars.githubusercontent.com/u/58357112?v=4?s=100" width="100px;" alt=""/><br /><sub><b>hxj9102</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=hxj9102" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Whbbit1999"><img src="https://avatars.githubusercontent.com/u/60510247?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Whbbit1999</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Whbbit1999" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/zhaoShijuan"><img src="https://avatars.githubusercontent.com/u/31791365?v=4?s=100" width="100px;" alt=""/><br /><sub><b>zhaoShijuan</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=zhaoShijuan" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/XiaoRIGE"><img src="https://avatars.githubusercontent.com/u/33147011?v=4?s=100" width="100px;" alt=""/><br /><sub><b>XiaoRIGE</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=XiaoRIGE" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/xiaogonggong-w"><img src="https://avatars.githubusercontent.com/u/79799040?v=4" width="100px;" alt=""/><br /><sub><b>xiaogonggong-w</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=xiaogonggong-w" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/hqchqc"><img src="https://avatars.githubusercontent.com/u/51051157?v=4" width="100px;" alt=""/><br /><sub><b>hqchqc</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=hqchqc" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/Lucky-Ya-Q"><img src="https://avatars.githubusercontent.com/u/63504321?v=4" width="100px;" alt=""/><br /><sub><b>Lucky-Ya-Q</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=Lucky-Ya-Q" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/xGuangsPBD"><img src="https://avatars.githubusercontent.com/u/41880611?v=4" width="100px;" alt=""/><br /><sub><b>xGuangsPBD</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=xGuangsPBD" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/cnvoid"><img src="https://avatars.githubusercontent.com/u/17289381?v=4" width="100px;" alt=""/><br /><sub><b>cnvoid</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=cnvoid" title="Code">💻</a></td>
-      <td align="center"><a href="https://github.com/sakanaovo"><img src="https://avatars.githubusercontent.com/u/86860377?v=4" width="100px;" alt=""/><br /><sub><b>sakanaovo</b></sub></a><br /><a href="https://github.com/DevCloudFE/vue-devui/commits?author=sakanaovo" title="Code">💻</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
-
-## Partner project
-
-- [H5-Dooring - 让 H5 制作，更简单](http://h5.dooring.cn/)
-- [灯塔 - 公益性质的反霸凌团队](https://www.light-tower.top/)
 
 ## License
 
-[MIT](https://github.com/DevCloudFE/vue-devui/blob/dev/LICENSE)
+[MIT](LICENSE)
