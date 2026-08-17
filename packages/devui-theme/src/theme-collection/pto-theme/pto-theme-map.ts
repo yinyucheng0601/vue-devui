@@ -72,19 +72,37 @@ export const ptoFoundationThemeData: PtoThemeData = {
   'pto-danger': '#ff4b7b',
 };
 
-/** Theme-dependent PTO semantic values, copied from tokens/semantic.css. */
+/**
+ * Theme-dependent PTO semantic values, copied from tokens/semantic.css.
+ *
+ * Dark surface ladder is widened so every adjacent content surface is a
+ * ≥ 1.15:1 luminance step (measured ratios: bg→s1 1.16, s1→s2 1.16, s2→s3
+ * 1.17, s3→s4 1.20). Pane borders and accent edge strips are banned, so
+ * surface separation must come from luminance alone. `background-elevated`
+ * is detached by definition and carries the shadow cue instead of a step.
+ *
+ * Light keeps the original near-white neutrals: the ≥ 1.15:1 step rule is a
+ * dark-mode heuristic (luminance compresses near black); in light, adjacent
+ * surfaces are separated by absolute luminance difference and stay readable
+ * below that ratio.
+ *
+ * Disabled intentionally lowers contrast on both axes: the surface blends
+ * toward the page background (dark: darken, light: lighten) and the text
+ * drops to 0.18 alpha.
+ */
 export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
   dark: {
-    'pto-background': '#101010',
-    'pto-background-elevated': '#141414',
-    'pto-surface-1': '#161616',
-    'pto-surface-2': '#1c1c1c',
-    'pto-surface-3': '#262626',
-    'pto-surface-4': '#313131',
+    'pto-background': '#0a0a0a',
+    'pto-background-elevated': '#131313',
+    'pto-surface-1': '#1c1c1c',
+    'pto-surface-2': '#282828',
+    'pto-surface-3': '#333333',
+    'pto-surface-4': '#3f3f3f',
+    'pto-input-bg': '#282828',
     'pto-foreground': 'rgba(255, 255, 255, 0.90)',
     'pto-foreground-secondary': 'rgba(255, 255, 255, 0.60)',
-    'pto-foreground-muted': 'rgba(255, 255, 255, 0.40)',
-    'pto-foreground-disabled': 'rgba(255, 255, 255, 0.25)',
+    'pto-foreground-muted': 'rgba(255, 255, 255, 0.50)',
+    'pto-foreground-disabled': 'rgba(255, 255, 255, 0.10)',
     'pto-border-subtle': 'rgba(255, 255, 255, 0.06)',
     'pto-border-default': 'rgba(255, 255, 255, 0.10)',
     'pto-border-strong': 'rgba(255, 255, 255, 0.16)',
@@ -94,7 +112,7 @@ export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
     'pto-state-muted': 'rgba(255, 255, 255, 0.06)',
     'pto-state-selected': 'rgba(67, 105, 239, 0.14)',
     'pto-state-focus': 'rgba(67, 105, 239, 0.20)',
-    'pto-surface-disabled': 'rgba(255, 255, 255, 0.04)',
+    'pto-surface-disabled': 'rgba(0, 0, 0, 0.10)',
     'pto-border-disabled': 'rgba(255, 255, 255, 0.06)',
   },
   light: {
@@ -104,10 +122,11 @@ export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
     'pto-surface-2': '#f2f2f2',
     'pto-surface-3': '#e6e6e6',
     'pto-surface-4': '#cccccc',
+    'pto-input-bg': '#f2f2f2',
     'pto-foreground': 'rgba(0, 0, 0, 0.90)',
     'pto-foreground-secondary': 'rgba(0, 0, 0, 0.55)',
-    'pto-foreground-muted': 'rgba(0, 0, 0, 0.42)',
-    'pto-foreground-disabled': 'rgba(0, 0, 0, 0.25)',
+    'pto-foreground-muted': 'rgba(0, 0, 0, 0.55)',
+    'pto-foreground-disabled': 'rgba(0, 0, 0, 0.18)',
     'pto-border-subtle': 'rgba(0, 0, 0, 0.07)',
     'pto-border-default': 'rgba(0, 0, 0, 0.12)',
     'pto-border-strong': 'rgba(0, 0, 0, 0.18)',
@@ -117,7 +136,7 @@ export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
     'pto-state-muted': 'rgba(0, 0, 0, 0.05)',
     'pto-state-selected': 'rgba(67, 105, 239, 0.10)',
     'pto-state-focus': 'rgba(67, 105, 239, 0.16)',
-    'pto-surface-disabled': 'rgba(0, 0, 0, 0.04)',
+    'pto-surface-disabled': 'rgba(255, 255, 255, 0.10)',
     'pto-border-disabled': 'rgba(0, 0, 0, 0.07)',
   },
 };
@@ -136,13 +155,12 @@ export const ptoComponentThemeData: PtoThemeData = {
   'pto-button-padding-x-lg': 'var(--pto-space-4)',
   'pto-button-solid-bg': 'var(--pto-foreground)',
   'pto-button-solid-fg': 'var(--pto-background)',
-  'pto-button-secondary-bg': 'var(--pto-surface-2)',
+  'pto-button-secondary-bg': 'var(--pto-surface-3)',
   'pto-button-secondary-fg': 'var(--pto-foreground)',
   'pto-button-ghost-fg': 'var(--pto-foreground-secondary)',
   'pto-button-disabled-opacity': '0.42',
   'pto-input-height': 'var(--pto-input-height-md)',
   'pto-input-radius': 'var(--pto-radius-md)',
-  'pto-input-bg': 'var(--pto-surface-1)',
   'pto-input-border': 'var(--pto-border-default)',
   'pto-tab-list-height': '36px',
   'pto-tab-height': '30px',

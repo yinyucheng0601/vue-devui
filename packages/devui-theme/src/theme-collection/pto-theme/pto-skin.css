@@ -94,26 +94,32 @@
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--secondary:hover {
   color: var(--pto-foreground);
   border-color: var(--pto-border-default);
-  background: var(--pto-surface-3);
+  background: color-mix(in sRGB, var(--pto-foreground) 6%, var(--pto-surface-3));
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--secondary:active,
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--secondary:active {
   color: var(--pto-foreground);
   border-color: var(--pto-border-default);
-  background: var(--pto-state-pressed);
+  background: color-mix(in sRGB, var(--pto-foreground) 10%, var(--pto-surface-3));
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--primary {
-  color: var(--pto-primary);
+  color: var(--pto-foreground);
   border-color: color-mix(in sRGB, var(--pto-primary) 44%, transparent);
-  background: var(--pto-state-selected);
+  background: color-mix(in sRGB, var(--pto-primary) 28%, transparent);
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--primary:hover {
-  color: var(--pto-primary-hover);
+  color: var(--pto-foreground);
   border-color: var(--pto-primary);
-  background: color-mix(in sRGB, var(--pto-primary) 18%, transparent);
+  background: color-mix(in sRGB, var(--pto-primary) 40%, transparent);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--primary:active {
+  color: var(--pto-foreground);
+  border-color: var(--pto-primary);
+  background: color-mix(in sRGB, var(--pto-primary) 48%, transparent);
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--text {
@@ -173,7 +179,7 @@
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper {
   padding-inline: var(--pto-space-3);
-  border-color: var(--pto-input-border);
+  border-color: transparent;
   border-radius: var(--pto-input-radius);
   background: var(--pto-input-bg);
   transition:
@@ -184,26 +190,19 @@
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper:not(.devui-input--error):not(.devui-input--disabled):not(.devui-input--focus):hover,
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--glow-style:not(.devui-input--error):not(.devui-input--disabled):not(.devui-input--focus):hover {
-  border-color: var(--pto-border-strong);
-  box-shadow: none;
+  background: color-mix(in sRGB, var(--pto-foreground) 6%, var(--pto-input-bg));
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--focus:not(.devui-input--error),
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--focus.devui-input--glow-style:not(.devui-input--error) {
-  border-color: var(--pto-primary);
   box-shadow: 0 0 0 3px var(--pto-focus-ring);
 }
 
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper:has(.devui-input__inner:read-only) {
-  background: var(--pto-surface-2);
-}
-
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--error {
-  border-color: var(--pto-danger);
-  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-surface-1));
+  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-input-bg));
 }
 
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__inner {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper:not(.devui-input--disabled) .devui-input__inner {
   color: var(--pto-foreground);
   caret-color: var(--pto-primary);
 }
@@ -272,6 +271,7 @@
 /* Tabs — all five DevUI tab types unify to the PTO segmented identity.
    NOTE: tabPosition right/left keep their base indicator geometry (rarely used);
    top/bottom positions are fully unified below. */
+
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options,
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider,
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs,
@@ -301,11 +301,11 @@
   text-shadow: none;
 }
 
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li span > a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li span > a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li span > a,
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li span > a {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li:not(.disabled) span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li:not(.disabled) a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs > li:not(.disabled) span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills > li:not(.disabled) span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--wrapped > li:not(.disabled) span > a {
   display: inline-flex;
   align-items: center;
   min-height: var(--pto-tab-height);
@@ -363,7 +363,7 @@
 }
 
 /* Select and connected overlays */
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select:not(.devui-select--disabled) {
   color: var(--pto-foreground);
   font-family: var(--pto-font-sans);
   font-size: var(--pto-font-size-body);
@@ -371,12 +371,12 @@
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__selection {
   min-height: var(--pto-input-height);
-  border-color: var(--pto-input-border);
+  border-color: transparent;
   border-radius: var(--pto-input-radius);
   background: var(--pto-input-bg);
 }
 
-:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__input {
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select:not(.devui-select--disabled) .devui-select__input {
   height: calc(var(--pto-input-height) - 2px);
   padding-inline: var(--pto-space-3) 32px;
   color: var(--pto-foreground);
@@ -400,8 +400,7 @@
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select:not(.devui-select--disabled):not(.devui-select--underlined) .devui-select__selection.devui-select__selection--glow-style:hover {
-  border-color: var(--pto-border-strong);
-  box-shadow: none;
+  background: color-mix(in sRGB, var(--pto-foreground) 6%, var(--pto-input-bg));
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--open .devui-select__selection.devui-select__selection--glow-style,
@@ -410,7 +409,7 @@
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__selection--error {
-  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-surface-1));
+  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-input-bg));
 }
 
 :is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-flexible-overlay {

@@ -238,7 +238,6 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid var(--pto-border-subtle);
   border-radius: var(--pto-radius-md);
 }
 
@@ -247,11 +246,6 @@
   align-items: end;
   min-height: 116px;
   padding: var(--pto-space-2);
-  border-right: 1px solid var(--pto-border-subtle);
-}
-
-.pto-gallery__swatch:last-child {
-  border-right: 0;
 }
 
 .pto-gallery__swatch span {
@@ -411,8 +405,7 @@
 }
 
 .pto-gallery__force-select-error .devui-select__selection {
-  border-color: var(--pto-danger);
-  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-surface-1));
+  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-input-bg));
 }
 
 .pto-gallery__modal-launcher {
