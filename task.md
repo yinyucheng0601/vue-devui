@@ -195,21 +195,17 @@ Theme 和组件 override 必须尽量解耦。
 
 ---
 
-# 4. 本轮任务范围
+# 4. 迁移范围与批次划分
 
 ## 非常重要
 
-**本轮不要改造全部 Vue DevUI 组件。**
+**不要一次性改造全部 Vue DevUI 组件。**
 
-本轮由设计师主导，目标是验证技术路线和设计路线是否成立。
+PTO Skin 的迁移由设计师主导、按批次推进，目标是：
 
-成功标准是：
+> 每个批次跑通完整闭环（实现 → Gallery → 设计师验收），并持续沉淀可以交给其他开发者 / Codex Agent 批量扩展的标准方法。
 
-> 小范围跑通完整闭环，然后形成可以交给其他开发者 / Codex Agent 批量扩展的标准方法。
-
-本轮只需要完成：
-
-### Foundation
+### Foundation（一次性基础，先行完成）
 
 * PTO Light Theme
 * PTO Dark Theme
@@ -217,29 +213,35 @@ Theme 和组件 override 必须尽量解耦。
 * Component override 基础机制
 * PTO Skin Gallery 骨架
 
-### 第一批代表性组件
+### 组件批次（Component Batch）
 
-优先完成以下组件：
+批次 = §22 Agent 分组中的一个组，每批 5-10 个组件。
 
-1. Button
-2. Input
-3. Checkbox
-4. Tabs
-5. Select
-6. Modal
-7. Table
+每一批的流程完全一致（详见 §11 与 §30）：
 
-如果 Tooltip / Popover 对 Select 或 Modal 的实现验证很有帮助，可以额外增加一个。
+```text
+取一批组件（§22 分组）
+→ 逐个实现（组件 → Gallery → 自检）
+→ READY FOR DESIGN QA
+→ 设计师验收
+→ 更新 §33 执行日志
+→ 下一批
+```
 
-不要继续扩展其他组件，除非它们是完成以上组件的必要依赖。
+首批 7 个组件（Button / Input / Checkbox / Tabs / Select / Modal / Table）已于 2026-08-17
+完成并全部 APPROVED，是后续所有批次的参考闭环（详见 §33 日志与 `PTO_SKIN_COMPONENTS.md`）。
+
+不要在本批之外顺手扩展其他组件，除非它们是完成本批组件的必要依赖。
 
 ---
 
-# 5. 为什么选择这 7 个组件
+# 5. 组件形态与验证要点
 
-这批组件不是为了覆盖数量，而是验证不同技术问题。
+任何一个组件进入实现前，先判断它属于哪种形态，并对照该形态的验证要点检查实现。
 
-### Button
+首批 7 个组件分别验证了以下 7 种形态，是后续同类组件的参考实例（对应关系见 §24）。
+
+### 形态 A — 品牌基础动作（参考实例：Button）
 
 验证：
 
@@ -253,11 +255,11 @@ Theme 和组件 override 必须尽量解耦。
 * focus
 * variants
 
-属于最基础的 Skin 验证。
+属于最基础的 Skin 验证。同类：Pagination（按钮部分）、Dropdown（trigger 部分）等。
 
 ---
 
-### Input
+### 形态 B — 表单控件（参考实例：Input）
 
 验证：
 
@@ -270,9 +272,11 @@ Theme 和组件 override 必须尽量解耦。
 * error
 * sizing
 
+同类：Textarea、Input Number、Radio、Switch、Slider 等。
+
 ---
 
-### Checkbox
+### 形态 C — DOM 形态控制（参考实例：Checkbox）
 
 验证：
 
@@ -283,9 +287,11 @@ Theme 和组件 override 必须尽量解耦。
 * focus
 * disabled
 
+同类：Radio、Switch、Tag Input 等需要改变原生形态的控件。
+
 ---
 
-### Tabs
+### 形态 D — PTO / shadcn 身份样板（参考实例：Tabs）
 
 这是非常重要的视觉样板。
 
@@ -293,9 +299,11 @@ PTO 的 Tabs 风格接近 shadcn，应优先验证：
 
 > 一个明显具有 PTO / shadcn 视觉特征的组件，是否可以稳定映射到 DevUI。
 
+同类：Menu、Breadcrumb、Steps、Segmented 等带「选中标识」的导航类组件。
+
 ---
 
-### Select
+### 形态 E — 浮层组合（参考实例：Select）
 
 验证复杂度更高的组件：
 
@@ -315,11 +323,13 @@ Disabled
 Overlay
 ```
 
-用于验证 Skin 是否可以跨浮层正常工作。
+用于验证 Skin 是否可以跨浮层（teleport / portal）正常工作。
+
+同类：Dropdown、Cascader、Tree Select、Auto Complete、DatePicker 等带弹出层的组件。
 
 ---
 
-### Modal
+### 形态 F — Visual Grammar 衍生新组件（参考实例：Modal）
 
 PTO 未必存在完整 Modal spec。
 
@@ -339,9 +349,11 @@ PTO 未必存在完整 Modal spec。
 * close
 * spacing
 
+同类：Drawer、Popover、Tooltip、Notification 等 PTO 没有完整 spec 的浮层 / 反馈组件。
+
 ---
 
-### Table
+### 形态 G — 高密度生产数据（参考实例：Table）
 
 用于验证企业产品中最重要的一类高密度组件：
 
@@ -354,7 +366,9 @@ PTO 未必存在完整 Modal spec。
 * density
 * empty state
 
-同时验证 PTO Skin 是否只适合“漂亮 Demo”，还是可以支撑真实生产工具型界面。
+同时验证 PTO Skin 是否只适合「漂亮 Demo」，还是可以支撑真实生产工具型界面。
+
+同类：Data Grid、Tree、Timeline、List 等数据展示类组件。
 
 ---
 
@@ -539,7 +553,7 @@ Vue DevUI 部分尺寸是编译期 Sass 变量（`$devui-size-sm/md/lg = 24/32/4
 
 MVP 阶段**不要预设必须修改 DevUI 全局 size foundation**（`_size.scss`），执行顺序：
 
-1. Audit `$devui-size-*` 及硬编码尺寸在 MVP 7 个组件中的实际使用。
+1. Audit `$devui-size-*` 及硬编码尺寸在首批组件中的实际使用（已完成，2026-08-17）。
 2. 优先使用 PTO scoped override 验证目标尺寸是否可实现（例如 button 36px / input 34px / table 行高 36px）。
 3. 建立 PTO semantic size token，例如 `control-height-sm/md/lg`、`table-row-height`。
 4. 如果多个组件出现大量重复 override，再评估是否值得将 DevUI 公共 size variable CSS-variable 化。
@@ -588,10 +602,10 @@ DevUI form control background
 
 * **Inventory（全量，Audit 自动生成）**：列出全部 142 个 `devui-*` 变量，
   每个只标注状态：`mapped` / `candidate` / `unused-in-MVP` / `unknown`。
-* **Mapping（按 MVP 增量）**：MVP 阶段只完成
+* **Mapping（按批次增量）**：每批组件交付时完成
   1. PTO Foundation / Semantic core mapping
-  2. 7 个 MVP 组件实际依赖变量的 mapping
-  3. 其余变量保留 `TODO / Unmapped`，随 Phase 2 组件增量补齐。
+  2. 本批组件实际依赖变量的 mapping
+  3. 其余变量保留 `TODO / Unmapped`，随后续批次组件增量补齐。
 
 不要为了完整性阻塞 Proof of Concept。
 
@@ -682,42 +696,34 @@ body[ui-theme='pto-dark-theme'] ...
 
 ---
 
-# 11. Subtask 5 — 实现第一批组件
+# 11. Subtask 5 — 按批次实现组件
 
-逐个完成：
-
-```text
-Button
-Input
-Checkbox
-Tabs
-Select
-Modal
-Table
-```
+批次来源：§22 的 Agent 分组。每个批次内部逐个完成组件。
 
 每完成一个组件，同时更新 Gallery。
 
 不要：
 
-> 7 个组件全部写完以后才做展示页面。
+> 一个批次全部写完以后才做展示页面。
 
-推荐循环：
+推荐循环（首批已验证有效）：
 
 ```text
-Button
+组件 1
 → Gallery
 → check
 
-Input
+组件 2
 → Gallery
 → check
 
-Tabs
+组件 3
 → Gallery
 → check
 ...
 ```
+
+每个组件的完整处理步骤见 §25 标准任务模板。
 
 ---
 
@@ -894,7 +900,7 @@ Theme
 [ Light ] [ Dark ]
 
 Status
-MVP: 7 components validated
+Approved: 7 / 55 components
 Production coverage: TBD after component inventory
 ```
 
@@ -1081,9 +1087,10 @@ error
 
 ---
 
-# 19. MVP 完成条件
+# 19. 每个批次的完成条件
 
-只有以下条件同时满足，探索阶段才算成功：
+探索阶段（首批 MVP）已按以下条件闭环完成（2026-08-17，见 §33 日志）。
+此后每个批次交付时，只有以下条件同时满足才算完成：
 
 ### Theme
 
@@ -1092,23 +1099,15 @@ error
 
 ### Components
 
-以下 7 个至少完成：
-
-* Button
-* Input
-* Checkbox
-* Tabs
-* Select
-* Modal
-* Table
+本批全部组件完成并进入验收。
 
 ### States
 
-核心 State Matrix 已覆盖。
+本批每个组件的 State Matrix 已覆盖（§12）。
 
 ### Gallery
 
-设计师可以在浏览器独立验收。
+设计师可以在浏览器独立验收本批组件。
 
 ### Architecture
 
@@ -1120,7 +1119,7 @@ PTO Skin 不破坏 DevUI existing themes。
 
 ### Documentation
 
-已经形成：
+每次交付同步维护：
 
 ```text
 PTO_SKIN_DESIGN.md
@@ -1130,34 +1129,45 @@ PTO_SKIN_COMPONENTS.md
 
 ### Handoff
 
-其他工程师 / Codex Agent 能根据第一批实现独立继续完成新组件。
+其他工程师 / Codex Agent 能根据已 APPROVED 的参考实现独立继续完成新组件。
+
+### Log
+
+本批结果已登记到 §33 执行日志。
 
 ---
 
-# 20. 本轮 Stop Condition
+# 20. 批次 Stop Condition
 
-**完成 MVP 后停止继续批量改组件。**
+**每完成一个批次后停止，等设计师验收，再开启下一批。**
 
-不要自动继续：
+不要在同一轮工作中自动连续推进多个批次：
 
 ```text
-DatePicker
-Tree
-Gantt
-Transfer
-Cascader
+本批完成
+→ 直接开始下一批
+→ 再下一批
 ...
 ```
 
-先交付 Gallery 给设计师验收。
+正确的节奏是：
 
-本轮的目标是：
+```text
+本批完成
+→ READY FOR DESIGN QA
+→ Gallery
+→ 设计师验收（APPROVED / REVISION REQUIRED）
+→ 登记 §33 日志
+→ 开启下一批
+```
 
-> Proof of Concept + workflow validation
+单个批次的目标是：
+
+> 完整闭环 + 可复用的参考实现
 
 而不是：
 
-> 完成全部 PTO Skin。
+> 一次性完成全部 PTO Skin。
 
 ---
 
@@ -1356,18 +1366,19 @@ PTO_SKIN_AUDIT.md
 PTO_SKIN_COMPONENTS.md
 ```
 
-然后阅读：
+然后阅读与本批组件同形态的已 APPROVED 参考实现（首批 7 个组件是最初的参考闭环，对应关系见 §5）：
 
 ```text
-已经 APPROVED 的 Button
-Input
-Tabs
-Select
-Modal
-Table
+Button   → 形态 A（品牌基础动作）
+Input    → 形态 B（表单控件）
+Checkbox → 形态 C（DOM 形态控制）
+Tabs     → 形态 D（PTO 身份样板）
+Select   → 形态 E（浮层组合）
+Modal    → 形态 F（Grammar 衍生）
+Table    → 形态 G（高密度数据）
 ```
 
-这些已验收组件是实现参考。
+这些已验收组件是实现参考，新组件优先参考同形态实例。
 
 ---
 
@@ -1497,9 +1508,10 @@ Designer Approval 仍然是最终视觉标准。
 
 ---
 
-# 30. Codex 当前执行顺序
+# 30. 通用执行顺序
 
-请严格按照以下顺序工作：
+请严格按照以下顺序工作。Phase 0-4 是基础，只做一次；Phase 5+ 是组件批次循环，
+每批对应 §22 的一个 Agent 分组，重复执行直到全部组件完成：
 
 ```text
 Phase 0
@@ -1528,48 +1540,36 @@ Gallery Skeleton
 
 ↓
 
-Phase 5
-Button
-Input
-Tabs
+Phase 5+（组件批次循环，每批重复）
+
+取一批组件（§22 分组）
+→ 逐个实现（§25 标准任务模板）
+→ Gallery specimen（含 State Matrix + Light/Dark）
+→ READY FOR DESIGN QA
+→ 设计师验收
+→ 更新 §33 执行日志与 PTO_SKIN_COMPONENTS.md
+→ 下一批
 
 ↓
 
-第一次检查整体方向
+全部组件完成 → STOP
+```
 
-↓
+首批执行记录（已完成，2026-08-17，详见 §33 日志）：
 
-Phase 6
-Checkbox
-Select
-Modal
-
-↓
-
-Phase 7
-Table
-
-↓
-
-Phase 8
-Form Scene
-Data Tool Scene
-
-↓
-
-Phase 9
-更新文档和组件状态
-
-↓
-
-STOP
+```text
+Phase 5    Button / Input / Tabs
+Phase 6    Checkbox / Select / Modal
+Phase 7    Table
+Phase 8    Form Scene / Data Tool Scene
+Phase 9    更新文档和组件状态
 ```
 
 ---
 
 # 31. 最终交付
 
-本轮最终交付至少包括：
+全部批次完成后，最终交付至少包括（首批已交付其中全部条目，见 §33 日志）：
 
 ```text
 PTO Skin Theme
@@ -1584,6 +1584,7 @@ Component Skin
 ├── Select
 ├── Modal
 └── Table
+（后续批次组件按 §33 日志持续追加）
 
 PTO Skin Gallery
 ├── Foundation
@@ -1602,7 +1603,7 @@ Documentation
 
 # 32. 最终需要向我汇报
 
-完成探索阶段后，不要只汇报“代码完成”。
+每个批次完成后，不要只汇报“代码完成”。
 
 请输出：
 
@@ -1630,9 +1631,9 @@ Documentation
 
 提供本地运行方式和验收入口。
 
-## 6. MVP Results
+## 6. Batch Results
 
-逐项报告：
+逐项报告本批组件（首批报告了以下 7 个）：
 
 ```text
 Button
@@ -1678,26 +1679,23 @@ Designer Approval
 多人并行扩展
 ```
 
-如果这条链路跑通，本轮任务即成功。
+这条链路已在首批验证跑通（2026-08-17，见 §33 日志），后续每个批次都必须走完同一条链路。
 
 ---
 
-# 33. 当前执行与验收状态（2026-08-17）
+# 33. 执行日志（Execution Log）
 
-## 33.1 Phase 状态
+> 每个批次完成并验收后，在此追加一行。Agent 开工前先读本日志，了解已完成批次与可用参考实现。
 
-- [x] Phase 0 — Repo Audit（由设计验收前置阶段完成）
-- [x] Phase 1 — PTO Visual Grammar 与 `PTO_SKIN_DESIGN.md`
-- [x] Phase 2 — PTO → DevUI Token Mapping
-- [x] Phase 3 — PTO Light / Dark Theme
-- [x] Phase 4 — PTO Skin Gallery Skeleton
-- [x] Phase 5 — Button / Input / Tabs
-- [x] Phase 6 — Checkbox / Select / Modal
-- [x] Phase 7 — Table
-- [x] Phase 8 — Form Scene / Data Tool Scene
-- [x] Phase 9 — 文档、组件状态与交付入口更新
+## 33.1 日志表格
 
-## 33.2 首批组件验收结论
+| 日期 | 开发者 | 批次 / 交付内容 | 提交 | 验收 |
+| --- | --- | --- | --- | --- |
+| 2026-08-17 | yinyucheng | 首批 MVP：PTO Light/Dark Theme、Foundation、Token Mapping、Gallery 骨架、Button、Input、Checkbox、Tabs、Select、Modal、Table、Form Scene、Data Tool Scene、三份文档 | `ace3273b`（+`e3692057`、`68351354`） | DESIGN APPROVED（7 组件 + 2 场景） |
+
+后续批次在此追加。
+
+## 33.2 首批验收结论（2026-08-17）
 
 状态：**DESIGN APPROVED**
 
@@ -1713,7 +1711,7 @@ Designer Approval
 - Modal — APPROVED
 - Table — APPROVED
 
-已同步验证 PTO Light / Dark、Foundation、组件状态矩阵，以及 Form / Data Tool 组合场景。探索阶段从 `READY FOR DESIGN QA` 正式进入 `APPROVED`，本轮 MVP 闭环完成。
+已同步验证 PTO Light / Dark、Foundation、组件状态矩阵，以及 Form / Data Tool 组合场景。探索阶段从 `READY FOR DESIGN QA` 正式进入 `APPROVED`，探索阶段 MVP 闭环完成。
 
 ## 33.3 交付入口
 
