@@ -1679,3 +1679,46 @@ Designer Approval
 ```
 
 如果这条链路跑通，本轮任务即成功。
+
+---
+
+# 33. 当前执行与验收状态（2026-08-17）
+
+## 33.1 Phase 状态
+
+- [x] Phase 0 — Repo Audit（由设计验收前置阶段完成）
+- [x] Phase 1 — PTO Visual Grammar 与 `PTO_SKIN_DESIGN.md`
+- [x] Phase 2 — PTO → DevUI Token Mapping
+- [x] Phase 3 — PTO Light / Dark Theme
+- [x] Phase 4 — PTO Skin Gallery Skeleton
+- [x] Phase 5 — Button / Input / Tabs
+- [x] Phase 6 — Checkbox / Select / Modal
+- [x] Phase 7 — Table
+- [x] Phase 8 — Form Scene / Data Tool Scene
+- [x] Phase 9 — 文档、组件状态与交付入口更新
+
+## 33.2 首批组件验收结论
+
+状态：**DESIGN APPROVED**
+
+设计师已完成首批组件人工验收，并确认实现质量达到预期：
+
+- Button — APPROVED
+- Input — APPROVED
+- Checkbox — APPROVED
+- Tabs — APPROVED
+- Select — APPROVED
+- Modal — APPROVED
+- Table — APPROVED
+
+已同步验证 PTO Light / Dark、Foundation、组件状态矩阵，以及 Form / Data Tool 组合场景。探索阶段从 `READY FOR DESIGN QA` 正式进入 `APPROVED`，本轮 MVP 闭环完成。
+
+## 33.3 交付入口
+
+- 在线 Gallery：`https://yinyucheng0601.github.io/vue-devui/pto-skin/`
+- 本地 Gallery：`http://127.0.0.1:4179/pto-skin/`
+- PTO 设计规范：`docs/pto-skin/PTO_SKIN_DESIGN.md`
+- PTO 映射审计：`docs/pto-skin/PTO_SKIN_AUDIT.md`
+- 组件实现状态：`docs/pto-skin/PTO_SKIN_COMPONENTS.md`
+
+GitHub Pages 由 `main` 分支推送触发，PTO Gallery 使用 `/vue-devui/pto-skin/` 生产基路径独立构建；本地 VitePress 开发继续使用 `/`，不依赖 Pages 路径。

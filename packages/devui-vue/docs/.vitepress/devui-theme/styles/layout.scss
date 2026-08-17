@@ -227,16 +227,16 @@ form {
   padding-top: 0;
 }
 
-.theme.no-navbar aside {
+.theme.no-navbar > .sidebar {
   top: 0;
 }
 
 @media screen and (min-width: 720px) {
-  .theme.no-sidebar aside {
+  .theme.no-sidebar > .sidebar {
     display: none;
   }
 
-  .theme.no-sidebar main {
+  .theme.no-sidebar > main {
     margin-left: 0;
   }
 }

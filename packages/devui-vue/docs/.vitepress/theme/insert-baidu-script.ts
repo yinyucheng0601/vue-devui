@@ -1,5 +1,8 @@
 export function insertBaiduScript() {
   if (typeof document === 'undefined') return
+  const hostname = document.location?.hostname
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1') return
+
   const baiduScript = document.createElement('script')
   const baiduScriptStr = `
     var _hmt = _hmt || [];

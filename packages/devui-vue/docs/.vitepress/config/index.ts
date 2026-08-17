@@ -1,3 +1,4 @@
+import { resolve } from 'path'
 import { defineConfig } from 'vitepress'
 import sidebar from './sidebar'
 import head from './head'
@@ -10,6 +11,41 @@ const config = defineConfig({
   description: 'Vue DevUI 组件库',
   head,
   markdown,
+  vite: {
+    define: {
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+    },
+    publicDir: resolve(__dirname, '../../../public'),
+    optimizeDeps: {
+      // The docs register the complete component library up front. Pre-bundle
+      // every dependency reached by that entry so Vite does not invalidate
+      // already-loaded dependency URLs while it discovers later components.
+      include: [
+        '@vue/shared',
+        'clipboard',
+        'clipboard-copy',
+        'codemirror',
+        'codemirror/addon/display/placeholder.js',
+        'codemirror/mode/markdown/markdown.js',
+        'dayjs',
+        'diff2html',
+        'diff2html/lib/ui/js/diff2html-ui',
+        'devui-theme > color',
+        'devui-theme > enquirejs-ssr',
+        'echarts',
+        'highlight.js',
+        'lodash',
+        'lodash/cloneDeep',
+        'markdown-it',
+        'markdown-it/lib/token',
+        'mermaid/dist/mermaid.js',
+        'monaco-editor',
+        'uuid',
+        'vue',
+        'xss'
+      ]
+    }
+  },
   locales: {
     '/': {
       lang: 'zh-CN',

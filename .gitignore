@@ -17,3 +17,4 @@ packages/devui-vue/docs/.vitepress/config/sidebar.ts
 packages/devui-vue/docs/.vitepress/config/enSidebar.ts
 .pnpm-debug.log
 coverage
+.pages-dist

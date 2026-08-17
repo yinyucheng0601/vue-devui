@@ -1,0 +1,571 @@
+/*
+ * PTO Skin component overrides.
+ *
+ * This file is intentionally separate from Theme data. Every selector is
+ * guarded by ThemeService's body identity so existing DevUI themes retain
+ * their original appearance.
+ */
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) {
+  color: var(--pto-foreground);
+  font-family: var(--pto-font-sans);
+}
+
+/* Button */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button {
+  height: var(--pto-button-height-md);
+  min-width: 0;
+  padding: 0 var(--pto-button-padding-x-md);
+  border-radius: var(--pto-button-radius);
+  font-family: var(--pto-font-sans);
+  font-size: var(--pto-font-size-label);
+  font-weight: var(--pto-font-weight-medium);
+  line-height: 1;
+  transition:
+    background var(--pto-duration-fast) var(--pto-easing-default),
+    border-color var(--pto-duration-fast) var(--pto-easing-default),
+    color var(--pto-duration-fast) var(--pto-easing-default),
+    box-shadow var(--pto-duration-fast) var(--pto-easing-default),
+    transform var(--pto-duration-fast) var(--pto-easing-default);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button:active:not(:disabled),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button.mousedown:not(:disabled) {
+  transform: translateY(0);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button:disabled {
+  opacity: var(--pto-button-disabled-opacity);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--sm {
+  height: var(--pto-button-height-sm);
+  min-width: 0;
+  padding: 0 var(--pto-button-padding-x-sm);
+  font-size: var(--pto-font-size-label);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--lg {
+  height: var(--pto-button-height-lg);
+  min-width: 0;
+  padding: 0 var(--pto-button-padding-x-lg);
+  font-size: var(--pto-font-size-body);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--round {
+  border-radius: var(--pto-radius-round);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--primary {
+  color: var(--pto-button-solid-fg);
+  border-color: transparent;
+  background: var(--pto-button-solid-bg);
+  font-weight: var(--pto-font-weight-semibold);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--primary:hover,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--primary:focus {
+  color: var(--pto-button-solid-fg);
+  background: color-mix(in sRGB, var(--pto-foreground) 88%, transparent);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--primary:active {
+  background: color-mix(in sRGB, var(--pto-foreground) 80%, transparent);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--secondary,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--secondary {
+  color: var(--pto-button-secondary-fg);
+  border-color: var(--pto-border-subtle);
+  background: var(--pto-button-secondary-bg);
+  box-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--secondary:hover,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--secondary:hover {
+  color: var(--pto-foreground);
+  border-color: var(--pto-border-default);
+  background: var(--pto-surface-3);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--secondary:active,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--secondary:active {
+  color: var(--pto-foreground);
+  border-color: var(--pto-border-default);
+  background: var(--pto-state-pressed);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--primary {
+  color: var(--pto-primary);
+  border-color: color-mix(in sRGB, var(--pto-primary) 44%, transparent);
+  background: var(--pto-state-selected);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--outline--primary:hover {
+  color: var(--pto-primary-hover);
+  border-color: var(--pto-primary);
+  background: color-mix(in sRGB, var(--pto-primary) 18%, transparent);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--text {
+  padding-inline: var(--pto-space-2);
+  color: var(--pto-button-ghost-fg);
+  border-color: transparent;
+  background: transparent;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--text:hover,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--text:focus {
+  color: var(--pto-foreground);
+  background: var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--text:active {
+  background: var(--pto-state-pressed);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button--solid--danger {
+  color: var(--pto-fixed-light);
+  background: var(--pto-danger);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button.devui-button__icon {
+  width: var(--pto-button-height-md);
+  min-width: var(--pto-button-height-md);
+  padding: 0;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button.devui-button__icon.devui-button--sm {
+  width: var(--pto-button-height-sm);
+  min-width: var(--pto-button-height-sm);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-button.devui-button__icon.devui-button--lg {
+  width: var(--pto-button-height-lg);
+  min-width: var(--pto-button-height-lg);
+}
+
+/* Input */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input {
+  height: var(--pto-input-height);
+  font-family: var(--pto-font-sans);
+  font-size: var(--pto-font-size-body);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input--sm {
+  height: var(--pto-control-height-sm);
+  font-size: var(--pto-font-size-body-sm);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input--lg {
+  height: var(--pto-control-height-lg);
+  font-size: var(--pto-font-size-body);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper {
+  padding-inline: var(--pto-space-3);
+  border-color: var(--pto-input-border);
+  border-radius: var(--pto-input-radius);
+  background: var(--pto-input-bg);
+  transition:
+    background var(--pto-duration-fast) var(--pto-easing-default),
+    border-color var(--pto-duration-fast) var(--pto-easing-default),
+    box-shadow var(--pto-duration-fast) var(--pto-easing-default);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper:not(.devui-input--error):not(.devui-input--disabled):not(.devui-input--focus):hover,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--glow-style:not(.devui-input--error):not(.devui-input--disabled):not(.devui-input--focus):hover {
+  border-color: var(--pto-border-strong);
+  box-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--focus:not(.devui-input--error),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--focus.devui-input--glow-style:not(.devui-input--error) {
+  border-color: var(--pto-primary);
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper:has(.devui-input__inner:read-only) {
+  background: var(--pto-surface-2);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__wrapper.devui-input--error {
+  border-color: var(--pto-danger);
+  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-surface-1));
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__inner {
+  color: var(--pto-foreground);
+  caret-color: var(--pto-primary);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__inner:-webkit-autofill,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__inner:-webkit-autofill:hover,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-input__inner:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--pto-foreground);
+  box-shadow: 0 0 0 1000px var(--pto-input-bg) inset;
+  caret-color: var(--pto-foreground);
+}
+
+/* Checkbox */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox {
+  min-height: var(--pto-control-height-sm);
+  font-family: var(--pto-font-sans);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox label {
+  height: auto;
+  min-height: 20px;
+  color: var(--pto-foreground);
+  font-size: var(--pto-font-size-body-sm);
+  line-height: 1.5;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox .devui-checkbox__material {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--pto-space-2);
+  border-color: var(--pto-border-default);
+  border-radius: var(--pto-radius-sm);
+  background-color: var(--pto-surface-1);
+  background-image: linear-gradient(var(--pto-primary), var(--pto-primary));
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox .devui-checkbox__material > svg,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox .devui-checkbox__tick-wrap {
+  width: 16px;
+  height: 16px;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox.active:not(.disabled) .devui-checkbox__material,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox.half-checked:not(.disabled) .devui-checkbox__material {
+  border-color: var(--pto-primary);
+  background-color: var(--pto-primary);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox.unchecked:not(.disabled):hover .devui-checkbox__material {
+  border-color: var(--pto-border-strong);
+  background-color: var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox--glow-style:not(.disabled):hover .glow-bg {
+  box-shadow: 0 0 0 3px var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox:has(.devui-checkbox__input:focus-visible) .glow-bg {
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-checkbox.disabled {
+  opacity: var(--pto-button-disabled-opacity);
+}
+
+/* Tabs */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider {
+  min-height: var(--pto-tab-list-height);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--pto-border-subtle);
+  border-radius: var(--pto-tab-list-radius);
+  background: var(--pto-tab-list-bg);
+  box-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li {
+  min-height: var(--pto-tab-height);
+  margin: 0;
+  border: 0;
+  border-radius: var(--pto-tab-radius);
+  background: transparent;
+  text-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pto-tab-height);
+  padding: 0 var(--pto-space-3);
+  color: var(--pto-foreground-secondary);
+  border-radius: var(--pto-tab-radius);
+  font-size: var(--pto-font-size-label);
+  font-weight: var(--pto-font-weight-medium);
+  line-height: 1;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li:hover:not(.disabled),
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li:hover:not(.disabled) {
+  background: var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li.active,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active {
+  background: var(--pto-tab-active-bg);
+  box-shadow: var(--pto-tab-active-shadow);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--options > li.active span > a,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--slider > li.active a {
+  color: var(--pto-foreground);
+  text-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav-slider-animation {
+  top: 3px;
+  height: var(--pto-tab-height);
+  border-radius: var(--pto-tab-radius);
+  background: var(--pto-tab-active-bg);
+  box-shadow: var(--pto-tab-active-shadow);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills {
+  border-color: var(--pto-border-subtle);
+  font-size: var(--pto-font-size-label);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs li,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills li {
+  margin-left: var(--pto-space-4);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--tabs li:first-child,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-tabs__nav--pills li:first-child {
+  margin-left: 0;
+}
+
+/* Select and connected overlays */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select {
+  color: var(--pto-foreground);
+  font-family: var(--pto-font-sans);
+  font-size: var(--pto-font-size-body);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__selection {
+  min-height: var(--pto-input-height);
+  border-color: var(--pto-input-border);
+  border-radius: var(--pto-input-radius);
+  background: var(--pto-input-bg);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__input {
+  height: calc(var(--pto-input-height) - 2px);
+  padding-inline: var(--pto-space-3) 32px;
+  color: var(--pto-foreground);
+  font-family: var(--pto-font-sans);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--sm .devui-select__selection {
+  min-height: var(--pto-control-height-sm);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--sm .devui-select__input {
+  height: calc(var(--pto-control-height-sm) - 2px);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--lg .devui-select__selection {
+  min-height: var(--pto-control-height-lg);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--lg .devui-select__input {
+  height: calc(var(--pto-control-height-lg) - 2px);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select:not(.devui-select--disabled):not(.devui-select--underlined) .devui-select__selection.devui-select__selection--glow-style:hover {
+  border-color: var(--pto-border-strong);
+  box-shadow: none;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--open .devui-select__selection.devui-select__selection--glow-style,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select--focus .devui-select__selection.devui-select__selection--glow-style {
+  box-shadow: 0 0 0 3px var(--pto-focus-ring);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__selection--error {
+  background: color-mix(in sRGB, var(--pto-danger) 8%, var(--pto-surface-1));
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-flexible-overlay {
+  overflow: hidden;
+  border: 1px solid var(--pto-border-default);
+  border-radius: var(--pto-overlay-radius);
+  background: var(--pto-overlay-bg);
+  box-shadow: var(--pto-overlay-shadow);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__dropdown-list {
+  padding: var(--pto-space-1);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__item {
+  min-height: 34px;
+  padding: 7px var(--pto-space-2);
+  border-radius: var(--pto-radius-md);
+  color: var(--pto-foreground);
+  font-size: var(--pto-font-size-body-sm);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__item:hover:not(.active):not(.disabled) {
+  color: var(--pto-foreground);
+  background: var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__item.active {
+  color: var(--pto-foreground);
+  background: var(--pto-state-selected);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-select__item.disabled {
+  color: var(--pto-foreground-disabled);
+  background: transparent;
+}
+
+/* Modal */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-fixed-overlay {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal {
+  overflow: hidden;
+  border: 1px solid var(--pto-border-subtle);
+  border-radius: var(--pto-modal-radius);
+  background: var(--pto-surface-1);
+  box-shadow: var(--pto-modal-shadow);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal-content {
+  border-radius: inherit;
+  background: var(--pto-surface-1);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal__header {
+  height: auto;
+  min-height: 24px;
+  padding: var(--pto-space-5) 52px 0 var(--pto-space-6);
+  color: var(--pto-foreground);
+  font-size: var(--pto-font-size-title-2);
+  font-weight: var(--pto-font-weight-semibold);
+  line-height: var(--pto-line-height-title);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal__body {
+  padding: var(--pto-space-4) var(--pto-space-6) var(--pto-space-5);
+  color: var(--pto-foreground-secondary);
+  font-size: var(--pto-font-size-body);
+  line-height: var(--pto-line-height-body);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pto-space-2);
+  padding: 0 var(--pto-space-6) var(--pto-space-6);
+  text-align: right;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal__footer > * {
+  margin: 0;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal .btn-close {
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pto-radius-md);
+  color: var(--pto-foreground-muted);
+  cursor: pointer;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-modal .btn-close:hover {
+  color: var(--pto-foreground);
+  background: var(--pto-state-hover);
+}
+
+/* Table */
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table {
+  color: var(--pto-foreground);
+  font-family: var(--pto-font-sans);
+  border-radius: var(--pto-radius-lg);
+  background: var(--pto-surface-1);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__thead tr {
+  height: var(--pto-table-header-height);
+  background: var(--pto-surface-2);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__thead tr th {
+  height: var(--pto-table-header-height);
+  border-bottom-color: var(--pto-table-border);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__thead .header-container {
+  min-height: var(--pto-table-header-height);
+  padding-inline: var(--pto-space-3) var(--pto-space-2);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__thead .header-container .title {
+  color: var(--pto-foreground-secondary);
+  font-size: var(--pto-font-size-label);
+  font-weight: var(--pto-font-weight-medium);
+  line-height: var(--pto-table-header-height);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__tbody tr {
+  height: var(--pto-table-row-height);
+  color: var(--pto-foreground);
+  background: var(--pto-surface-1);
+  font-size: var(--pto-font-size-body-sm);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table.devui-table--sm tbody > tr > td,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table.devui-table--md tbody > tr > td,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table.devui-table--lg tbody > tr > td {
+  height: var(--pto-table-row-height);
+  padding: 0 var(--pto-space-3);
+  border-bottom-color: var(--pto-table-border);
+  font-size: var(--pto-font-size-body-sm);
+  line-height: 1.5;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__tbody tr.hover-enabled:hover {
+  background: var(--pto-state-hover);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__tbody tr:has(.devui-checkbox.active) {
+  background: var(--pto-state-selected);
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table__empty {
+  padding: 40px var(--pto-space-4);
+  color: var(--pto-foreground-muted);
+  background: var(--pto-surface-1);
+  font-size: var(--pto-font-size-body);
+  text-align: center;
+}
+
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table--bordered tr,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table--bordered td,
+:is(body[ui-theme='pto-light-theme'], body[ui-theme='pto-dark-theme']) .devui-table--bordered th {
+  border-color: var(--pto-table-border);
+}

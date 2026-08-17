@@ -27,6 +27,7 @@
     "dev": "pnpm generate:theme && vitepress dev docs",
     "dev:site": "vite --port 3010",
     "build": "pnpm generate:theme && node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build docs && cp public/* docs/.vitepress/dist/assets && cp docs/assets/* docs/.vitepress/dist/assets",
+    "build:pto-pages": "vite build --config docs/pto-skin/vite.config.ts",
     "build:lib": "pnpm predev -- -e prod && pnpm build:components && pnpm release",
     "test": "jest --config jest.config.js",
     "coverage": "jest --config jest.config.js --coverage",

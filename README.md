@@ -1,4 +1,8 @@
 <p align="center">
+  <strong>🎨 <a href="https://yinyucheng0601.github.io/vue-devui/pto-skin/">Open the PTO Skin Live Gallery</a></strong>
+</p>
+
+<p align="center">
   <a href="https://devui.design/" target="_blank" rel="noopener noreferrer">
     <img alt="DevUI Logo" src="https://vue-devui.github.io/assets/logo.svg" width="180" style="max-width:100%;">
   </a>
@@ -18,6 +22,20 @@ English | [简体中文](README.zh-CN.md)
 - ⚡ Support for on-demand import.
 - 🌍 Support internationalization.
 - 🎨 Support theme customization, and built-in seven beautiful themes such as `Galaxy`, `Sweet` and `Provence`.
+
+## 🎨 PTO Skin
+
+[PTO Skin](https://yinyucheng0601.github.io/vue-devui/pto-skin/) is a production-oriented visual skin for Vue DevUI. It keeps Vue DevUI's public API, component behavior, keyboard interaction, and accessibility model intact while mapping the PTO Design System onto the existing component library through theme tokens and scoped style overrides.
+
+Design principles:
+
+- **DevUI behavior first:** reuse the original Vue DevUI components instead of replacing or forking their logic.
+- **Token-driven and theme-aware:** express color, type, spacing, radius, density, surfaces, shadows, and interaction states through shared light/dark tokens.
+- **Scoped and maintainable:** keep PTO overrides under the PTO theme scope so the default DevUI themes remain unchanged.
+- **Evidence-based visual mapping:** follow established PTO specifications and patterns first, use shadcn as a visual fallback, and derive the remaining decisions from the PTO visual grammar.
+- **Gallery-led design QA:** validate every component's variants, states, combinations, and light/dark appearance in a dedicated review surface before expanding the skin.
+
+PTO Skin is intended for dense engineering and data products—profiling tools, IDE-style workspaces, model or system inspectors, operational consoles, forms, and data tables—that need PTO's restrained surface hierarchy without giving up Vue DevUI's mature component behavior. The current approved MVP covers Button, Input, Checkbox, Tabs, Select, Modal, and Table, plus form and data-tool scenes.
 
 ## 🔧 Usage
 
