@@ -137,14 +137,14 @@
 
 .pto-gallery__rail {
   position: fixed;
-  top: 24px;
-  bottom: 24px;
+  top: 50%;
   left: 24px;
   z-index: 10;
   display: grid !important;
   gap: 2px;
   width: 200px;
-  margin-block: auto;
+  max-height: calc(100vh - 48px);
+  transform: translateY(-50%);
   overflow-y: auto;
   padding: var(--pto-space-2);
   border-radius: var(--pto-radius-lg);
