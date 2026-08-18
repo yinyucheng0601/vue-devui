@@ -12,12 +12,14 @@ export type PtoThemeData = Record<string, string>;
 export const ptoFoundationThemeData: PtoThemeData = {
   'pto-font-sans': "'Inter', 'Source Han Sans SC', 'PingFang SC', 'Noto Sans SC', sans-serif",
   'pto-font-mono': "'JetBrains Mono', 'Fira Code', 'Consolas', monospace",
+  'pto-font-size-display-lg': '28px',
   'pto-font-size-title-1': '20px',
   'pto-font-size-title-2': '16px',
   'pto-font-size-body': '14px',
   'pto-font-size-body-sm': '12px',
   'pto-font-size-label': '12px',
   'pto-font-size-micro': '11px',
+  'pto-font-size-mono': '12px',
   'pto-font-weight-regular': '400',
   'pto-font-weight-medium': '500',
   'pto-font-weight-semibold': '600',
@@ -73,13 +75,62 @@ export const ptoFoundationThemeData: PtoThemeData = {
 };
 
 /**
+ * Primitive neutral color scale (Radix-style `--pto-gray-1..12`), per mode.
+ *
+ * Step number = role anchor, not a numeric ramp value: gray-1 is the app
+ * background and gray-12 is the maximum-contrast neutral. Light and dark
+ * resolve each step independently. Semantic surfaces reference these steps;
+ * components reference semantic tokens (or an explicit gray step with a
+ * comment). Steps 7-12 are the neutral ramp reserved for borders, icons and
+ * text consumers; values are the natural progression and stay subject to
+ * Designer QA.
+ */
+export const ptoPrimitiveThemeData: Record<PtoThemeMode, PtoThemeData> = {
+  dark: {
+    'pto-gray-1': '#0a0a0a',
+    'pto-gray-2': '#141414',
+    'pto-gray-3': '#1c1c1c',
+    'pto-gray-4': '#2a2a2a',
+    'pto-gray-5': '#363636',
+    'pto-gray-6': '#525252',
+    'pto-gray-7': '#686868',
+    'pto-gray-8': '#808080',
+    'pto-gray-9': '#9a9a9a',
+    'pto-gray-10': '#b8b8b8',
+    'pto-gray-11': '#d9d9d9',
+    'pto-gray-12': '#ffffff',
+  },
+  light: {
+    'pto-gray-1': '#f5f5f5',
+    'pto-gray-2': '#ffffff',
+    'pto-gray-3': '#ffffff',
+    'pto-gray-4': '#f2f2f2',
+    'pto-gray-5': '#e6e6e6',
+    'pto-gray-6': '#cccccc',
+    'pto-gray-7': '#b3b3b3',
+    'pto-gray-8': '#999999',
+    'pto-gray-9': '#808080',
+    'pto-gray-10': '#666666',
+    'pto-gray-11': '#3d3d3d',
+    'pto-gray-12': '#0a0a0a',
+  },
+};
+
+/**
  * Theme-dependent PTO semantic values, copied from tokens/semantic.css.
  *
- * Dark surface ladder is widened so every adjacent content surface is a
- * ≥ 1.15:1 luminance step (measured ratios: bg→s1 1.16, s1→s2 1.16, s2→s3
- * 1.17, s3→s4 1.20). Pane borders and accent edge strips are banned, so
- * surface separation must come from luminance alone. `background-elevated`
- * is detached by definition and carries the shadow cue instead of a step.
+ * Dark surface ladder is tuned so every adjacent content surface is a
+ * ≥ 1.15:1 luminance step (measured: bg→s1 1.16, s1→s2 1.19, s2→s3 1.19,
+ * s3→s4 1.55; bg→s4 total 2.53) and state indicators reach WCAG 1.4.11
+ * (≥ 3:1 where the palette allows): the focus ring is 3.95:1 vs surface-1
+ * and a checked checkbox fill is 3.66:1. Pane borders and accent edge
+ * strips are banned, so surface separation must come from luminance alone.
+ * `background-elevated` is detached by definition and carries the shadow cue
+ * instead of a step.
+ *
+ * Tabs (designer direction): the selected segment stays a dark surface-1
+ * (gray-3) chip against a gray-5 tab list, so the dark selection reads
+ * clearly against the lighter list without a dedicated list value.
  *
  * Light keeps the original near-white neutrals: the ≥ 1.15:1 step rule is a
  * dark-mode heuristic (luminance compresses near black); in light, adjacent
@@ -88,17 +139,18 @@ export const ptoFoundationThemeData: PtoThemeData = {
  *
  * Disabled intentionally lowers contrast on both axes: the surface blends
  * toward the page background (dark: darken, light: lighten) and the text
- * drops to 0.18 alpha.
+ * drops to 0.18 alpha (0.10 in dark). Disabled is exempt from WCAG 1.4.11
+ * (inactive components).
  */
 export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
   dark: {
-    'pto-background': '#0a0a0a',
-    'pto-background-elevated': '#131313',
-    'pto-surface-1': '#1c1c1c',
-    'pto-surface-2': '#282828',
-    'pto-surface-3': '#333333',
-    'pto-surface-4': '#3f3f3f',
-    'pto-input-bg': '#282828',
+    'pto-background': 'var(--pto-gray-1)',
+    'pto-background-elevated': 'var(--pto-gray-2)',
+    'pto-surface-1': 'var(--pto-gray-3)',
+    'pto-surface-2': 'var(--pto-gray-4)',
+    'pto-surface-3': 'var(--pto-gray-5)',
+    'pto-surface-4': 'var(--pto-gray-6)',
+    'pto-input-bg': 'var(--pto-gray-4)',
     'pto-foreground': 'rgba(255, 255, 255, 0.90)',
     'pto-foreground-secondary': 'rgba(255, 255, 255, 0.60)',
     'pto-foreground-muted': 'rgba(255, 255, 255, 0.50)',
@@ -106,7 +158,7 @@ export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
     'pto-border-subtle': 'rgba(255, 255, 255, 0.06)',
     'pto-border-default': 'rgba(255, 255, 255, 0.10)',
     'pto-border-strong': 'rgba(255, 255, 255, 0.16)',
-    'pto-focus-ring': 'rgba(67, 105, 239, 0.42)',
+    'pto-focus-ring': 'rgba(90, 146, 230, 0.80)',
     'pto-state-hover': 'rgba(255, 255, 255, 0.06)',
     'pto-state-pressed': 'rgba(255, 255, 255, 0.10)',
     'pto-state-muted': 'rgba(255, 255, 255, 0.06)',
@@ -116,13 +168,13 @@ export const ptoSemanticThemeData: Record<PtoThemeMode, PtoThemeData> = {
     'pto-border-disabled': 'rgba(255, 255, 255, 0.06)',
   },
   light: {
-    'pto-background': '#f5f5f5',
-    'pto-background-elevated': '#ffffff',
-    'pto-surface-1': '#ffffff',
-    'pto-surface-2': '#f2f2f2',
-    'pto-surface-3': '#e6e6e6',
-    'pto-surface-4': '#cccccc',
-    'pto-input-bg': '#f2f2f2',
+    'pto-background': 'var(--pto-gray-1)',
+    'pto-background-elevated': 'var(--pto-gray-2)',
+    'pto-surface-1': 'var(--pto-gray-3)',
+    'pto-surface-2': 'var(--pto-gray-4)',
+    'pto-surface-3': 'var(--pto-gray-5)',
+    'pto-surface-4': 'var(--pto-gray-6)',
+    'pto-input-bg': 'var(--pto-gray-4)',
     'pto-foreground': 'rgba(0, 0, 0, 0.90)',
     'pto-foreground-secondary': 'rgba(0, 0, 0, 0.55)',
     'pto-foreground-muted': 'rgba(0, 0, 0, 0.55)',
@@ -166,7 +218,7 @@ export const ptoComponentThemeData: PtoThemeData = {
   'pto-tab-height': '30px',
   'pto-tab-list-radius': 'var(--pto-radius-lg)',
   'pto-tab-radius': '9px',
-  'pto-tab-list-bg': 'var(--pto-surface-2)',
+  'pto-tab-list-bg': 'var(--pto-gray-5)',
   'pto-tab-active-bg': 'var(--pto-surface-1)',
   'pto-tab-active-shadow': 'var(--pto-shadow-control)',
   'pto-overlay-bg': 'var(--pto-surface-1)',
@@ -308,6 +360,9 @@ export const ptoDevuiThemeMap: PtoThemeData = {
   'devui-font-size-card-title': 'var(--pto-font-size-title-2)',
   'devui-font-size-page-title': 'var(--pto-font-size-title-2)',
   'devui-font-size-modal-title': 'var(--pto-font-size-title-2)',
+  'devui-font-size-price': 'var(--pto-font-size-title-1)',
+  'devui-font-size-data-overview': 'var(--pto-font-size-display-lg)',
+  'devui-font-size-icon': 'var(--pto-font-size-title-2)',
   'devui-font-size-sm': 'var(--pto-font-size-body-sm)',
   'devui-font-size-md': 'var(--pto-font-size-body)',
   'devui-font-size-lg': 'var(--pto-font-size-title-2)',
@@ -353,6 +408,7 @@ export const ptoDevuiThemeMap: PtoThemeData = {
  */
 export const createPtoMappedThemeData = (mode: PtoThemeMode): PtoThemeData => ({
   ...ptoFoundationThemeData,
+  ...ptoPrimitiveThemeData[mode],
   ...ptoSemanticThemeData[mode],
   ...ptoComponentThemeData,
   ...ptoDevuiThemeMap,

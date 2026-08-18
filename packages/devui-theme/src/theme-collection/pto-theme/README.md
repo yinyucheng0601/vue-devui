@@ -6,14 +6,17 @@ replace any Vue DevUI component.
 
 ## Contract
 
-`pto-theme-map.ts` publishes four layers:
+`pto-theme-map.ts` publishes five layers:
 
 1. `ptoFoundationThemeData`: stable typography, spacing, radius, shadow,
    motion, density and z-index values.
-2. `ptoSemanticThemeData`: light/dark surfaces, content colors, borders and
-   interaction states.
-3. `ptoComponentThemeData`: component-facing aliases for scoped overrides.
-4. `ptoDevuiThemeMap`: DevUI variables required by the core theme and the
+2. `ptoPrimitiveThemeData`: the Radix-style neutral color scale
+   (`--pto-gray-1..12`, per mode). Step number anchors a role; light and
+   dark resolve each step independently.
+3. `ptoSemanticThemeData`: light/dark surfaces, content colors, borders and
+   interaction states, referencing the primitive gray steps.
+4. `ptoComponentThemeData`: component-facing aliases for scoped overrides.
+5. `ptoDevuiThemeMap`: DevUI variables required by the core theme and the
    seven MVP components.
 
 `createPtoMappedThemeData(mode)` returns these layers as one flat ThemeService

@@ -50,14 +50,44 @@ border-heavy cards and nested framed containers.
 
 ### 4.1 Color and surface hierarchy
 
+**Neutral Color Scale (primitive, Radix-style).** `--pto-gray-1..12` is the
+single neutral palette, resolved per mode. Step number anchors a role, not a
+numeric ramp value:
+
+| Step | Dark | Light | Role |
+| --- | --- | --- | --- |
+| gray-1 | `#0a0a0a` | `#f5f5f5` | App background |
+| gray-2 | `#141414` | `#ffffff` | Elevated background |
+| gray-3 | `#1c1c1c` | `#ffffff` | Surface 1 / control |
+| gray-4 | `#2a2a2a` | `#f2f2f2` | Surface 2 / quiet panel |
+| gray-5 | `#363636` | `#e6e6e6` | Surface 3 / hover-emphasis, tab list |
+| gray-6 | `#525252` | `#cccccc` | Surface 4 / strong selection |
+| gray-7 | `#686868` | `#b3b3b3` | Strong border / focus emphasis |
+| gray-8 | `#808080` | `#999999` | Weak icon / fill |
+| gray-9 | `#9a9a9a` | `#808080` | Muted text (future consumers) |
+| gray-10 | `#b8b8b8` | `#666666` | Secondary text (future consumers) |
+| gray-11 | `#d9d9d9` | `#3d3d3d` | Primary text (future consumers) |
+| gray-12 | `#ffffff` | `#0a0a0a` | Maximum contrast |
+
+Semantic surfaces reference the scale:
+
 | Role | Dark | Light | Source |
 | --- | --- | --- | --- |
-| App background | `#101010` | `#f5f5f5` | PTO_SPEC |
-| Elevated background | `#141414` | `#ffffff` | PTO_SPEC |
-| Surface 1 / control | `#161616` | `#ffffff` | PTO_SPEC |
-| Surface 2 / quiet panel | `#1c1c1c` | `#f2f2f2` | PTO_SPEC |
-| Surface 3 / hover-emphasis | `#262626` | `#e6e6e6` | PTO_SPEC |
-| Surface 4 / strong selection | `#313131` | `#cccccc` | PTO_SPEC |
+| App background | `gray-1` | `gray-1` | PTO_SPEC (dark tuned) |
+| Elevated background | `gray-2` | `gray-2` | PTO_SPEC |
+| Surface 1 / control | `gray-3` | `gray-3` | PTO_SPEC (dark tuned) |
+| Surface 2 / quiet panel | `gray-4` | `gray-4` | PTO_SPEC (dark tuned) |
+| Surface 3 / hover-emphasis | `gray-5` | `gray-5` | PTO_SPEC (dark tuned) |
+| Surface 4 / strong selection | `gray-6` | `gray-6` | PTO_SPEC (dark tuned) |
+
+Dark values are tuned so every adjacent content surface is a ≥ 1.15:1
+luminance step and state indicators reach WCAG 1.4.11 (≥ 3:1) where the
+palette allows: focus ring `rgba(90,146,230,.80)` (3.95:1 vs surface-1),
+checked checkbox fill (3.66:1). Tabs keep a dark surface-1 (gray-3) selected
+chip against a gray-5 tab list — designer direction. The ≥ 1.15 step rule is
+dark-only; light relies on absolute luminance difference. Pane borders and
+accent edge strips are banned, so surface separation comes from luminance
+alone.
 | Foreground | `rgba(255,255,255,.90)` | `rgba(0,0,0,.90)` | PTO_SPEC |
 | Secondary foreground | `rgba(255,255,255,.60)` | `rgba(0,0,0,.55)` | PTO_SPEC |
 | Muted foreground | `rgba(255,255,255,.40)` | `rgba(0,0,0,.42)` | PTO_SPEC |
@@ -83,6 +113,7 @@ are valid borders; decorative card outlines are not.
 
 | Role | Contract | Use |
 | --- | --- | --- |
+| Display | 600, 28px/1.2 | Landing and hero text, empty-state hero |
 | Title 1 | 600, 20px/1.3 | Page or major section title |
 | Title 2 | 600, 16px/1.3 | Modal and panel titles |
 | Body | 400, 14px/1.5 | Input text, descriptions, help, empty states, prose |
