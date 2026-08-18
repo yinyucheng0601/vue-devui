@@ -41,7 +41,11 @@ export const ptoFoundationThemeData: PtoThemeData = {
   'pto-radius-round': '999px',
 
   'pto-shadow-control': '0 1px 3px rgba(0, 0, 0, 0.28)',
-  'pto-shadow-panel': '0 6px 18px rgba(0, 0, 0, 0.34)',
+  // SHADCN_REFERENCE: floating panels mirror Tailwind shadow-md (two-layer,
+  // 10% alpha) so a detached panel reads clearly in light without a heavy
+  // drop. Dark barely needs this cue: the ladder does the separation and a
+  // black shadow on a near-black page is invisible anyway.
+  'pto-shadow-panel': '0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10)',
   'pto-shadow-popover': '0 6px 18px rgba(0, 0, 0, 0.34)',
   'pto-shadow-modal': '0 12px 30px rgba(0, 0, 0, 0.42)',
 
