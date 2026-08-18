@@ -16,6 +16,29 @@ const applyTheme = (mode) => {
   }
 };
 
+/* Gray scale swatches read the applied theme's primitive values, annotated
+   with the semantic surface roles that map onto the corresponding steps. */
+const grayRoles = {
+  1: 'Background',
+  2: 'Elevated',
+  3: 'Surface 1',
+  4: 'Surface 2',
+  5: 'Surface 3',
+  6: 'Surface 4',
+};
+const themeTick = ref(0);
+
+const graySteps = computed(() => {
+  void themeTick.value;
+  void activeTheme.value;
+  return Array.from({ length: 12 }, (_, i) => {
+    const name = `--pto-gray-${i + 1}`;
+    const color =
+      typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return { n: i + 1, color, role: grayRoles[i + 1] || '' };
+  });
+});
+
 const inputEmpty = ref('');
 const inputFilled = ref('Ascend operator trace');
 const inputDisabled = ref('Unavailable in this run');
@@ -76,6 +99,7 @@ onMounted(async () => {
     );
   applyTheme('dark');
   await nextTick();
+  themeTick.value += 1;
   const tableStore = tableRef.value && tableRef.value.store;
   if (tableStore) {
     tableStore.toggleRowSelection(tableRows.value[1], true, 1);
@@ -173,48 +197,30 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="pto-gallery__foundation-grid">
-            <article class="pto-gallery__specimen pto-gallery__color-panel">
-              <h3>Surface hierarchy</h3>
-              <div class="pto-gallery__swatches">
-                <div class="pto-gallery__swatch is-background">
-                  <span>Background</span>
-                </div>
-                <div class="pto-gallery__swatch is-surface-1">
-                  <span>Surface 1</span>
-                </div>
-                <div class="pto-gallery__swatch is-surface-2">
-                  <span>Surface 2</span>
-                </div>
-                <div class="pto-gallery__swatch is-surface-3">
-                  <span>Surface 3</span>
-                </div>
-                <div class="pto-gallery__swatch is-surface-4">
-                  <span>Surface 4</span>
-                </div>
-              </div>
-              <div
-                class="pto-gallery__semantic-row"
-                aria-label="Semantic colors"
-              >
-                <span class="is-primary">Primary</span>
-                <span class="is-success">Success</span>
-                <span class="is-warning">Warning</span>
-                <span class="is-danger">Danger</span>
-              </div>
-            </article>
-
             <article class="pto-gallery__specimen pto-gallery__type-panel">
               <h3>Typography</h3>
+              <p class="is-display">
+                Display · 28px / 600 — landing and hero
+              </p>
+              <p class="is-title-1">
+                Title 1 · 20px / 600 — page and section titles
+              </p>
               <p class="is-title">
-                Tool clarity without consumer scale
+                Title 2 · 16px / 600 — modal and panel titles
               </p>
               <p class="is-body">
-                Body · 14px / 1.5 — readable prose, help and form copy.
+                Body · 14px / 400 — prose, help and form copy
+              </p>
+              <p class="is-body-sm">
+                Body small · 12px / 400 — dense tables and metadata
               </p>
               <p class="is-label">
-                LABEL · 12PX / MEDIUM
+                Label · 12px / 500 — buttons, form labels, tabs
               </p>
-              <code>mono · run_042 / kernel_id</code>
+              <p class="is-micro">
+                Micro · 11px / 500 — badges and eyebrows only
+              </p>
+              <code>Mono · 12px / 500 — run_042 / kernel_id</code>
             </article>
 
             <article class="pto-gallery__specimen">
@@ -226,6 +232,40 @@ onBeforeUnmount(() => {
                 <div><dt>Input / Select</dt><dd>34px</dd></div>
                 <div><dt>Table row</dt><dd>36px</dd></div>
               </dl>
+            </article>
+
+            <article class="pto-gallery__specimen pto-gallery__gray-panel">
+              <h3>Gray scale · surface roles</h3>
+              <div class="pto-gallery__gray-scale">
+                <div
+                  v-for="g in graySteps"
+                  :key="g.n"
+                  class="pto-gallery__gray-cell"
+                >
+                  <div
+                    class="pto-gallery__gray-step"
+                    :style="{ background: g.color }"
+                  >
+                    <span class="pto-gallery__gray-name">gray-{{ g.n }}</span>
+                    <code class="pto-gallery__gray-hex">{{ g.color }}</code>
+                  </div>
+                  <span
+                    v-if="g.role"
+                    class="pto-gallery__gray-role"
+                  >
+                    {{ g.role }}
+                  </span>
+                </div>
+              </div>
+              <div
+                class="pto-gallery__semantic-row"
+                aria-label="Semantic status colors"
+              >
+                <span class="is-primary">Primary</span>
+                <span class="is-success">Success</span>
+                <span class="is-warning">Warning</span>
+                <span class="is-danger">Danger</span>
+              </div>
             </article>
           </div>
         </section>
