@@ -40,14 +40,27 @@ export const ptoFoundationThemeData: PtoThemeData = {
   'pto-radius-xl': '16px',
   'pto-radius-round': '999px',
 
-  'pto-shadow-control': '0 1px 3px rgba(0, 0, 0, 0.28)',
-  // SHADCN_REFERENCE: floating panels mirror Tailwind shadow-md (two-layer,
-  // 10% alpha) so a detached panel reads clearly in light without a heavy
-  // drop. Dark barely needs this cue: the ladder does the separation and a
-  // black shadow on a near-black page is invisible anyway.
+  // Shadow atoms: length and color are decomposed so the DevUI mapping can
+  // compose its own shadow variables from the same source (README contract:
+  // "the mapping decomposes PTO shadows accordingly"). Full semantic shadows
+  // below combine these atoms; DevUI's shadow-length + shadow-color pairs
+  // reference them directly instead of re-hardcoding the values.
+  'pto-shadow-length-control': '0 1px 3px 0',
+  'pto-shadow-length-overlay': '0 6px 18px 0',
+  'pto-shadow-length-modal': '0 12px 30px 0',
+  'pto-shadow-color-control': 'rgba(0, 0, 0, 0.28)',
+  'pto-shadow-color-overlay': 'rgba(0, 0, 0, 0.34)',
+  'pto-shadow-color-modal': 'rgba(0, 0, 0, 0.42)',
+
+  'pto-shadow-control': 'var(--pto-shadow-length-control) var(--pto-shadow-color-control)',
+  // SHADCN_REFERENCE: the detached floating panel mirrors Tailwind shadow-md
+  // (two-layer, 10% alpha) so it reads clearly in light without a heavy drop.
+  // Two-layer shadows cannot be expressed through DevUI's single length+color
+  // decomposition, so this stays a page-level literal; the ladder separates
+  // dark and a black shadow on near-black is invisible anyway.
   'pto-shadow-panel': '0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10)',
-  'pto-shadow-popover': '0 6px 18px rgba(0, 0, 0, 0.34)',
-  'pto-shadow-modal': '0 12px 30px rgba(0, 0, 0, 0.42)',
+  'pto-shadow-popover': 'var(--pto-shadow-length-overlay) var(--pto-shadow-color-overlay)',
+  'pto-shadow-modal': 'var(--pto-shadow-length-modal) var(--pto-shadow-color-modal)',
 
   'pto-duration-fast': '100ms',
   'pto-duration-base': '200ms',
@@ -379,15 +392,15 @@ export const ptoDevuiThemeMap: PtoThemeData = {
   'devui-border-radius-feedback': 'var(--pto-radius-lg)',
   'devui-border-radius-card': 'var(--pto-radius-lg)',
   'devui-border-radius-full': 'var(--pto-radius-round)',
-  'devui-shadow': 'rgba(0, 0, 0, 0.42)',
-  'devui-light-shadow': 'rgba(0, 0, 0, 0.28)',
-  'devui-connected-overlay-shadow': 'rgba(0, 0, 0, 0.34)',
-  'devui-feedback-overlay-shadow': 'rgba(0, 0, 0, 0.34)',
-  'devui-shadow-length-base': '0 1px 3px 0',
-  'devui-shadow-length-connected-overlay': '0 6px 18px 0',
-  'devui-shadow-length-hover': '0 6px 18px 0',
-  'devui-shadow-length-feedback-overlay': '0 6px 18px 0',
-  'devui-shadow-length-fullscreen-overlay': '0 12px 30px 0',
+  'devui-shadow': 'var(--pto-shadow-color-modal)',
+  'devui-light-shadow': 'var(--pto-shadow-color-control)',
+  'devui-connected-overlay-shadow': 'var(--pto-shadow-color-overlay)',
+  'devui-feedback-overlay-shadow': 'var(--pto-shadow-color-overlay)',
+  'devui-shadow-length-base': 'var(--pto-shadow-length-control)',
+  'devui-shadow-length-connected-overlay': 'var(--pto-shadow-length-overlay)',
+  'devui-shadow-length-hover': 'var(--pto-shadow-length-overlay)',
+  'devui-shadow-length-feedback-overlay': 'var(--pto-shadow-length-overlay)',
+  'devui-shadow-length-fullscreen-overlay': 'var(--pto-shadow-length-modal)',
 
   // Motion and stack order
   'devui-animation-duration-fast': 'var(--pto-duration-fast)',

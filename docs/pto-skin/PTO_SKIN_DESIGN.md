@@ -144,13 +144,17 @@ uses 9px, preserving a 3px inset.
 
 ### 4.4 Shadow
 
+Shadows are decomposed into length and color atoms so the DevUI mapping
+(`devui-shadow-length-*` + `devui-*-shadow`) references the same source
+instead of re-hardcoding values.
+
 | Role | Value | Use |
 | --- | --- | --- |
 | None | `none` | Flat controls, tables, inline panels |
-| Control | `0 1px 3px rgba(0,0,0,.28)` | Elevated selected segment or raised control when needed |
-| Panel | `0 6px 18px rgba(0,0,0,.34)` | Detached panel |
-| Popover | `0 6px 18px rgba(0,0,0,.34)` | Select/dropdown surface |
-| Modal | `0 12px 30px rgba(0,0,0,.42)` | Modal surface |
+| Length control / color control | `0 1px 3px 0` / `rgba(0,0,0,.28)` | Elevated selected segment or raised control when needed |
+| Length overlay / color overlay | `0 6px 18px 0` / `rgba(0,0,0,.34)` | Detached panel, Select/dropdown surface |
+| Length modal / color modal | `0 12px 30px 0` / `rgba(0,0,0,.42)` | Modal surface |
+| Panel (two-layer, page-level) | `0 4px 6px -1px rgba(0,0,0,.10), 0 2px 4px -2px rgba(0,0,0,.10)` | Detached floating nav panel; SHADCN_REFERENCE `shadow-md` |
 
 Shadows indicate detachment, not decoration. Inline cards and tables are flat.
 
